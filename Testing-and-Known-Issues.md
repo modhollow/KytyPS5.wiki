@@ -11,6 +11,7 @@ Last updated: **2026-10-10**. The current test results concern an unreleased exp
 | Controller feedback | Tester confirmed vibration working in game on the latest unreleased 720p candidate | Full acceptance and release availability; ordinary rumble versus waveform attribution, triggers, speaker output and latency |
 | Area testing | Intended Nexus fixture previously reached Outpost; latest indoor hub appeared to be Nexus but its exact name remains unconfirmed | Confirmed area identity/traversal, other destinations, campaign flags and unlock state; checksum alone does not prove destination |
 | Regression acceptance | `scalar_provenance`, `resource_materialization` and direct `lane_local_tests` passed; `resource_tracking` failed on indirect-image mapping | Corrected failure and complete build/test/format verification of a release candidate |
+| Cache updates and preparation | A newer experimental preparation failed at a long Windows path; the same executable saved the previously failed batch from a short isolated folder | Permanent path correction, complete compatible-build upgrade and full preparation, rendered-scene and warm-restart comparisons |
 | Platform coverage | Windows configuration listed on the [game page](Game-Demons-Souls) | Linux, macOS, other drivers and other GPUs |
 | Reconstruction / frame generation | DLSS research is ongoing; no enabled Streamline backend in the tested executable | Matched reconstruction inputs, safe feature integration and measured benefit; display frames and guest FPS kept separate |
 

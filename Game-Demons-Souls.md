@@ -102,9 +102,25 @@ One cold compute-pipeline compilation took approximately 2,361 ms. A later play-
 
 The discovery counts do not imply full shader coverage across every map, effect or game state. Cache behavior depends on GPU, driver, build and shader inputs. Full offline driver-pipeline preloading has not been verified. No extracted shaders or cache files are attached to this wiki.
 
+### Newer experimental preparation checkpoint — 2026-10-10
+
+A newer locally compiled, unreleased candidate passed focused checks and began known-input preparation. Its discovery pass found 20,141 programs and 53,522 graphics recipes in approximately 50 seconds. This is a separate attempt from the earlier 79-second discovery record above; the counts do not establish complete game coverage.
+
+The first preparation attempt failed while saving cache files under a deeply nested Windows folder. A focused file-creation check reproduced the long-path failure. With the same executable and a fresh short isolated cache location, the previously failing batch completed and saved its output successfully. Original data and the failed result were preserved. This verifies a configuration workaround for that observed failure; permanent native long-path handling has not been corrected or verified.
+
+At this checkpoint, the full preparation batch was incomplete. No fullscreen game run, rendering result, preparation-wide success, compatible-build migration benefit or measured warm-restart improvement is recorded for this candidate. No fixed completion time is established.
+
+Newer experimental executable SHA-256:
+
+```text
+07168585A4C95888F01C57120270CD795F77227131F1B96AC6A18338B1B271DB
+```
+
+This executable and its extra cache-preparation options have not been published in this fork's source or a custom release. Use the [installation guide](Installation-and-Boot#updating-later) for precautions applicable to the available public source and consult the actual binary's documented options.
+
 ## Remaining coverage
 
-Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The latest candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
+Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The last completed gameplay candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
 
 DLSS reconstruction and frame generation are being investigated separately. The earlier Outpost executable had no enabled Streamline backend, and no DLSS performance benefit has been verified. No reconstruction or frame-generation result is claimed for the latest controller-feedback candidate. Generated display frames must not be presented as guest gameplay/simulation FPS. The completed test with `fog_enable=false` does not establish that the setting took effect or improved performance.
 

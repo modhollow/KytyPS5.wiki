@@ -108,4 +108,16 @@ Record your build/version, game serial/version, hardware, settings and reproduct
 
 ## Updating later
 
-Before installing another version, close running games, back up settings and saves, and read its release notes and checksums. Source and fork builds do not automatically replace themselves with official upstream releases. Follow this fork’s own release instructions when a verified custom package becomes available.
+Close the emulator before updating. Back up settings and saves, keep the old complete package for comparisons, and replace the complete application package together. Read the new version's release notes and checksums. Source and fork builds do not automatically replace themselves with official upstream releases. Follow this fork's release instructions when a verified custom package becomes available.
+
+### Cache compatibility between versions
+
+The [documented public source snapshot](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp#L74) includes the source revision and GPU/driver identity in its driver-cache signature. Moving to another revision can invalidate that data. Keeping or copying a cache folder does not guarantee that a new build will reuse it, and there is no verified fixed preparation time for every update.
+
+Driver pipeline caches, recorded shader inputs and compiled shader output have different compatibility requirements. Some experimental builds provide additional preparation tools; their options and reuse behavior must not be assumed for the current public source or another binary. Use only preparation commands documented for the executable you actually have. Full preparation of known inputs would still not cover every specialization first encountered during play. Compatible-update persistence and complete offline preparation remain unverified in a published custom build here.
+
+On Windows, prefer a short, writable installation and working directory. Deeply nested folders can prevent some builds from saving cache files. Use a short stable cache location only when your build documents that option, and preserve the previous files when preparing a fresh location. Windows long-path support also depends on the application's file handling; enabling a system setting alone does not make every application support long paths. See [Microsoft's path-length documentation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
+
+If graphics problems appear after copied caches are loaded, preserve the originals. Where the build supports an isolated cache location, compare the same scene, save and settings with an empty cache and record both results. Record the old and new build versions, executable checksums, game serial/version, GPU/driver, copied folder names and relevant cache-loading messages. A copied-cache report alone does not establish that the cache caused the fault. Do not attach game, shader or driver-cache payloads. See [reporting a problem](Testing-and-Known-Issues#reporting-a-problem).
+
+The [game's cache observations](Game-Demons-Souls#shader-preparation-and-cache-observations) distinguish completed encounter-cache results from the newer, incomplete experimental preparation attempt. No full-preparation, fullscreen-performance or warm-restart improvement is established for that newer executable.
