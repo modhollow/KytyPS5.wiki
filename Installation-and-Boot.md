@@ -63,7 +63,7 @@ Choose `DemonsSouls` as the game path, rather than its parent or a directory con
 1. For a source build, from the checkout run ` .\_Build\windows\install\launcher.exe `; for a published package, open its extracted `launcher.exe`.
 2. Add the folder containing your game dumps in the launcher’s global settings. It scans recursively for game directories and supported `.zar` dumps.
 3. Select Demon’s Souls in the detected game list. Confirm the title, serial and version against your copy.
-4. Choose your game settings and output dimensions. **1920×1080 is the planned test default**; the completed runs documented here used **1280×720**. Output/window dimensions do not establish the game’s internal rendering resolution.
+4. Choose your game settings and output dimensions. **Early testing now uses 1280×720**. Earlier opening/play runs used 1280×720; later Nexus-fog and Outpost replays used 1920×1080. Output/window dimensions do not establish the game’s internal rendering resolution or guarantee a lower guest rendering workload.
 5. Start the selected game using the launcher’s run control. Record the application version and furthest visible progress if it fails or stalls.
 
 The [launcher source](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/launcher/src/mainDialog.cpp) forwards the selected game path and screen dimensions to the emulator. Keep your original saves backed up before experimenting with another build or an area-testing copy.
@@ -74,14 +74,14 @@ From the source checkout, enter the path to the complete game directory or suppo
 
 ```powershell
 $gamePath = Read-Host "Demon's Souls game directory or .zar path"
-.\_Build\windows\install\kyty_emulator.exe --game "$gamePath" --screen-width 1920 --screen-height 1080
+.\_Build\windows\install\kyty_emulator.exe --game "$gamePath" --screen-width 1280 --screen-height 720
 ```
 
 For an extracted release package, open PowerShell in that package’s folder and use:
 
 ```powershell
 $gamePath = Read-Host "Demon's Souls game directory or .zar path"
-.\kyty_emulator.exe --game "$gamePath" --screen-width 1920 --screen-height 1080
+.\kyty_emulator.exe --game "$gamePath" --screen-width 1280 --screen-height 720
 ```
 
 To inspect the options supported by your particular binary:
