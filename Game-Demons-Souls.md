@@ -4,7 +4,7 @@ Last updated: **2026-10-10**.
 
 For setup and launch commands, see [installation and boot](Installation-and-Boot).
 
-The last completed locally built, unreleased gameplay candidate rendered an **indoor hub** with the character, HUD and NPCs at **1280×720**. The tester confirmed **vibration working in game**, while reporting movement below 10 FPS, loading stalls and random indoor drops. The area appeared to be Nexus, but its exact identity is unconfirmed. The session ended normally when closed. An earlier Outpost Passage replay established movement and camera control, with black flickering and severe frame drops. Stable gameplay and campaign completion remain unverified; the earlier post-cutscene black-screen reproduction has not been proven fixed.
+The tester confirmed **Nexus reached** in the latest locally built, unreleased replay. The session ended normally after approximately **401 seconds**, but remained laggy after warming, with no reported improvement over the previous attempt. Earlier Outpost Passage testing established movement and camera control; a separate earlier indoor-hub candidate established physical vibration in game. Stable gameplay, Nexus traversal and campaign completion remain unverified. Earlier black flickering and the post-cutscene black-screen reproduction have not been proven fixed.
 
 ## Tested configuration
 
@@ -16,7 +16,7 @@ The last completed locally built, unreleased gameplay candidate rendered an **in
 | CPU | AMD Ryzen 7 7800X3D |
 | GPU / driver | NVIDIA RTX 5080 / 591.86 (`32.0.15.9186`) |
 | Compiler / configuration | clang-cl 19.1.5, Release with interprocedural optimization |
-| Recorded output | 1280×720 for opening/play and the latest controller-feedback sessions; 1920×1080 for Nexus-fog and Outpost replays; Mailbox presentation |
+| Recorded output | Earlier opening/play and controller-feedback sessions: 1280×720; Nexus-fog and Outpost replays: 1920×1080. Latest Nexus replay requested 1280×720, then used a maximized bordered window; actual client/render dimensions unmeasured. Mailbox presentation |
 | Other recorded settings | English US, AMD CPU compatibility patches, Windows red-zone protection, shader validation enabled |
 | Data isolation | Separate test save, configuration and cache directories |
 | Experimental source basis | [Chen snapshot `75aa4b9e`](https://github.com/chenxiao07/KytyPS5/tree/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9); see [source provenance](Sources-and-Credits) |
@@ -138,7 +138,7 @@ Experimental emulator SHA-256 for the subsequent on-demand launch:
 36E7F575C70A101A2E5AE87BEE6FB2468445B284D288F2F27EB83BCDEA32E450
 ```
 
-The later experimental tool and its runtime options remain unreleased in this fork. The last completed gameplay and physical-vibration results above belong to the earlier gameplay candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
+The later experimental tool and its runtime options remain unreleased in this fork. The earlier documented physical-vibration result belongs to the earlier controller-feedback candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
 
 ### On-demand exit and replay display — 2026-10-10
 
@@ -148,9 +148,21 @@ The logs still contain long first-use events: one frame took about 13.24 seconds
 
 A replay has started with the same experimental executable and copied saved cache data. Its display was changed from fullscreen to a maximized window with a title bar and borders, without restarting the game. The requested test dimensions remain 1280×720; the actual maximized client size and internal render resolution have not been measured. Visible area, controls, physical feedback, performance and warm-restart improvement remain unverified at this replay checkpoint. The stopped full preparation remains incomplete.
 
+### Nexus replay and unresolved stutters — 2026-10-10
+
+The replay described above reached **Nexus**, as confirmed by the tester. It ran for **400.631 seconds** and exited normally with code 0, without an automated cutoff or reported device loss. It used the same experimental executable with SHA-256 `36E7F575C70A101A2E5AE87BEE6FB2468445B284D288F2F27EB83BCDEA32E450`, on the configuration listed above. The tester reported that it remained laggy after warming, similar to the previous attempt. This is an area-identification result, not verified traversal, stable gameplay or a performance improvement. No new physical-feedback observation was recorded for this replay.
+
+The display changed from requested 1280×720 fullscreen to a maximized window with borders during this run. Actual client and internal render dimensions remain unmeasured. The session finished with **1,737 shader inputs / 1,548 recipes** recorded; these encounter counts do not establish complete preparation or coverage.
+
+Logs recorded only frames exceeding **100 milliseconds**: 76 slow frames across the run, including 17 lasting at least one second. Compilation scopes accounted for at least 80% of frame wall time in 61 of those 76 frames. The longest logged frame lasted **45.489 seconds**, with **45.460 seconds** attributed to compilation scopes. Those scopes can include waits and other work; they are not pure shader-translation or driver-call timings and do not identify a proven contention mechanism.
+
+After 300 seconds from launch, four thresholded slow frames remained, ranging from **138.6 to 347.2 milliseconds**. The largest late frame included **323.7 milliseconds** in compilation scopes. Faster frames were omitted, and exact loading, movement and scene timestamps were not recorded. These observations are not average FPS or a full frame-time distribution. Late displayed FPS does not override the tester’s report of movement lag.
+
+The complete preparation attempt remains interrupted. Further live testing is on hold until additional improvements have been implemented and verified; this diagnostic result does not establish a fix. This candidate has not been uploaded as public source or a custom release, and no warm-restart benefit has been verified.
+
 ## Remaining coverage
 
-Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The last completed gameplay candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
+Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The earlier controller-feedback candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
 
 DLSS reconstruction and frame generation are being investigated separately. The earlier Outpost executable had no enabled Streamline backend, and no DLSS performance benefit has been verified. No reconstruction or frame-generation result is claimed for the latest controller-feedback candidate. Generated display frames must not be presented as guest gameplay/simulation FPS. The completed test with `fog_enable=false` does not establish that the setting took effect or improved performance.
 
