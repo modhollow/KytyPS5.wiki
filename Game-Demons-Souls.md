@@ -4,7 +4,7 @@ Last updated: **2026-10-10**.
 
 For setup and launch commands, see [installation and boot](Installation-and-Boot).
 
-The latest recorded unreleased experimental replay rendered **Outpost Passage**, with the character and HUD. The tester confirmed movement and camera control, but reported below 10 FPS while moving, up to 40 while stationary, and black flickering. The session ended normally when closed. This proves a controllable scene was reached, while stable gameplay, other areas and campaign completion remain unverified. The earlier post-cutscene black-screen reproduction has not been proven fixed.
+The latest recorded locally built, unreleased experimental candidate rendered an **indoor hub** with the character, HUD and NPCs at **1280×720**. The tester confirmed **vibration working in game**, while reporting movement below 10 FPS, loading stalls and random indoor drops. The area appeared to be Nexus, but its exact identity is unconfirmed. The session ended normally when closed. An earlier Outpost Passage replay established movement and camera control, with black flickering and severe frame drops. Stable gameplay and campaign completion remain unverified; the earlier post-cutscene black-screen reproduction has not been proven fixed.
 
 ## Tested configuration
 
@@ -16,7 +16,7 @@ The latest recorded unreleased experimental replay rendered **Outpost Passage**,
 | CPU | AMD Ryzen 7 7800X3D |
 | GPU / driver | NVIDIA RTX 5080 / 591.86 (`32.0.15.9186`) |
 | Compiler / configuration | clang-cl 19.1.5, Release with interprocedural optimization |
-| Recorded output | 1280×720 for earlier opening/play sessions; 1920×1080 for later Nexus-fog and Outpost replays; Mailbox presentation |
+| Recorded output | 1280×720 for opening/play and the latest controller-feedback sessions; 1920×1080 for Nexus-fog and Outpost replays; Mailbox presentation |
 | Other recorded settings | English US, AMD CPU compatibility patches, Windows red-zone protection, shader validation enabled |
 | Data isolation | Separate test save, configuration and cache directories |
 | Experimental source basis | [Chen snapshot `75aa4b9e`](https://github.com/chenxiao07/KytyPS5/tree/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9); see [source provenance](Sources-and-Credits) |
@@ -69,6 +69,24 @@ The intended Nexus save fixture led to Outpost Passage. A valid save checksum th
 
 Pipeline compilation continued in the world scene. One approximately 9.397-second logged frame attributed 9.364 seconds to compilation; a later 6.362-second frame attributed 6.156 seconds to compilation. The cache grew to 1,338 inputs and 1,182 recipes. These observations show compilation contributes to some pauses; they do not establish the cause of every frame-rate drop or flicker.
 
+### Indoor hub and confirmed controller feedback — 2026-10-10
+
+A subsequent locally compiled experimental candidate was tested at **1280×720**, with controller intensity set to 100. The test supplied `fog_enable=false`; the setting’s actual visual effect was not independently established. A copied-save replay rendered the character, HUD and NPCs in an indoor hub. The scene appeared to be Nexus, but the exact area name and traversal coverage remain unconfirmed.
+
+The tester explicitly confirmed **vibration working in game**. This is physical feedback for this configuration, rather than only a software-test result. The observation does not isolate ordinary motor rumble from DualSense waveform haptics, and does not verify adaptive triggers, speaker output or feedback latency. Haptic-channel attribution and complete candidate acceptance remain pending.
+
+The tester reported severe fog/continue-loading lag, movement still **below 10 FPS**, subjective improvement over the earlier 1080p replay, improving FPS as the scene warmed, and random indoor drops. The source, window dimensions, fog setting and cache state changed together; this is not a matched comparison and cannot attribute improvement to resolution, fog or cache reuse. The previous black-flickering report remains unresolved.
+
+The session lasted **521.56 seconds** and exited with code 0 when closed manually. There was no automated cutoff or recorded device loss. One logged frame lasted approximately 17.008 seconds, with 16.940 seconds attributed to compilation. Encounter caches grew from 1,338 inputs/1,182 recipes to 1,729 inputs/1,540 recipes. These observations establish additional coverage and some compilation stalls, rather than stable gameplay or complete preloading.
+
+Experimental executable SHA-256:
+
+```text
+34F51D20271E6C6D17384CB7D424950BF339DF9035B3CAFC06B6FC992D5490F7
+```
+
+This executable and its experimental integration have not been uploaded as public source or a custom release. The result does not establish identical behavior in the public fork’s current revision.
+
 ## Shader preparation and cache observations
 
 | Stage | Observation | What it establishes |
@@ -78,6 +96,7 @@ Pipeline compilation continued in the world scene. One approximately 9.397-secon
 | End of the play session | 893 inputs and 796 pipelines saved | More encountered inputs were recorded |
 | Driver-cache output | 54,854,232 cache bytes and 28,010,599 table-cache bytes saved | Cache output was written; successful reuse for every pipeline is unverified |
 | Later Outpost replay | Started with 960 inputs/859 recipes; ended with 1,338 inputs/1,182 recipes | New world-scene encounters still required compilation; full preload remains unverified |
+| Latest controller-feedback replay | Started with 1,338 inputs/1,182 recipes; ended with 1,729 inputs/1,540 recipes | Additional indoor-scene encounters recorded; reported warming improvement has no controlled measurement |
 
 One cold compute-pipeline compilation took approximately 2,361 ms. A later play-session compute compilation still took approximately 1,044 ms. Long shader and driver-pipeline compilations therefore remain an observed source of stalls. Persistence alone does not prove a measured cold-versus-warm improvement or explain the progression failure.
 
@@ -85,8 +104,8 @@ The discovery counts do not imply full shader coverage across every map, effect 
 
 ## Remaining coverage
 
-Stable sustained gameplay, Nexus traversal, other areas, campaign progression and completion remain unverified. A separate controller-feedback candidate has focused regression evidence, but actual guest-driven physical feedback, complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate verification; a software pass alone cannot prove sensation in-game. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
+Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The latest candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
 
-DLSS reconstruction and frame generation are being investigated separately. The tested executable does not have an enabled Streamline backend, and no DLSS performance benefit has been verified. Generated display frames must not be presented as guest gameplay/simulation FPS. Reduced-fog testing is prepared but has no completed result in this record, so no fog-related performance improvement is claimed.
+DLSS reconstruction and frame generation are being investigated separately. The earlier Outpost executable had no enabled Streamline backend, and no DLSS performance benefit has been verified. No reconstruction or frame-generation result is claimed for the latest controller-feedback candidate. Generated display frames must not be presented as guest gameplay/simulation FPS. The completed test with `fog_enable=false` does not establish that the setting took effect or improved performance.
 
 See [testing and known issues](Testing-and-Known-Issues) for current limitations and [sources and credits](Sources-and-Credits) for the code and tooling used. These results describe an unreleased experiment; consult [GitHub Releases](https://github.com/modhollow/KytyPS5/releases) for any subsequently published and verified version.

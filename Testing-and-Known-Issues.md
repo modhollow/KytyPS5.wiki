@@ -6,15 +6,17 @@ Last updated: **2026-10-10**. The current test results concern an unreleased exp
 
 | Area | Observed result | Verification still needed |
 | --- | --- | --- |
-| Progression | Later copied-save replay reached controllable Outpost Passage; earlier post-cutscene black screen remains unresolved | Original transition correction, stable sustained gameplay and campaign progress |
-| Stutter | Long compute/graphics pipeline compilations in both first and restarted sessions | Same-area cold/warm comparison and measured frame-time improvement |
-| Controller feedback | A separate unreleased candidate has focused software regression evidence | Actual guest-driven physical feedback, full acceptance and release availability; separate rumble/haptics/trigger/speaker tests |
-| Area testing | An intended Nexus copy reached Outpost Passage, with movement/camera confirmed | Nexus and other destinations, campaign flags and unlock state; checksum alone does not prove destination |
+| Progression | Outpost movement/camera confirmed; later 720p replay rendered an indoor hub with character/HUD/NPCs; earlier post-cutscene black screen remains unresolved | Original transition correction, stable sustained gameplay and campaign progress |
+| Stutter | Long pipeline compilations, severe continue-loading lag and indoor frame drops; tester reported improvement as the latest scene warmed | Same-area cold/warm comparison and measured frame-time improvement; warming report alone is not a benchmark |
+| Controller feedback | Tester confirmed vibration working in game on the latest unreleased 720p candidate | Full acceptance and release availability; ordinary rumble versus waveform attribution, triggers, speaker output and latency |
+| Area testing | Intended Nexus fixture previously reached Outpost; latest indoor hub appeared to be Nexus but its exact name remains unconfirmed | Confirmed area identity/traversal, other destinations, campaign flags and unlock state; checksum alone does not prove destination |
 | Regression acceptance | `scalar_provenance`, `resource_materialization` and direct `lane_local_tests` passed; `resource_tracking` failed on indirect-image mapping | Corrected failure and complete build/test/format verification of a release candidate |
 | Platform coverage | Windows configuration listed on the [game page](Game-Demons-Souls) | Linux, macOS, other drivers and other GPUs |
 | Reconstruction / frame generation | DLSS research is ongoing; no enabled Streamline backend in the tested executable | Matched reconstruction inputs, safe feature integration and measured benefit; display frames and guest FPS kept separate |
 
-The latest Outpost tester report is below 10 FPS while moving, up to 40 stationary, with black flickering. It is not a controlled motion benchmark. Long logged frames demonstrate compilation contributes to some pauses; they do not prove that all low FPS or flicker is compilation. Reduced-fog testing is prepared, without a completed result recorded here.
+The earlier Outpost tester report was below 10 FPS while moving, up to 40 stationary, with black flickering. The latest 720p indoor-hub run still had movement below 10 FPS, loading lag and random indoor drops, although the tester described it as better than 1080p and improving after warming. Neither report is a controlled performance comparison. The latest run ended normally after approximately 522 seconds when closed manually. Long logged frames demonstrate compilation contributes to some pauses; they do not prove that all low FPS or flicker is compilation. The test supplied `fog_enable=false`, without independent confirmation of its visual effect or a matched fog-related performance result.
+
+Physical sensation is now confirmed for that local candidate. The result does not distinguish ordinary rumble from waveform haptics, and must not be read as verification of adaptive triggers, controller speaker output or a released feature.
 
 A visible opening screen, a valid save checksum or a passing subset of regression tests is insufficient to label the game fully playable. Future version notes will identify the exact build, supported progress and unresolved limits.
 
