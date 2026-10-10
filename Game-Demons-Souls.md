@@ -4,7 +4,7 @@ Last updated: **2026-10-10**.
 
 For setup and launch commands, see [installation and boot](Installation-and-Boot).
 
-The latest recorded locally built, unreleased experimental candidate rendered an **indoor hub** with the character, HUD and NPCs at **1280×720**. The tester confirmed **vibration working in game**, while reporting movement below 10 FPS, loading stalls and random indoor drops. The area appeared to be Nexus, but its exact identity is unconfirmed. The session ended normally when closed. An earlier Outpost Passage replay established movement and camera control, with black flickering and severe frame drops. Stable gameplay and campaign completion remain unverified; the earlier post-cutscene black-screen reproduction has not been proven fixed.
+The last completed locally built, unreleased gameplay candidate rendered an **indoor hub** with the character, HUD and NPCs at **1280×720**. The tester confirmed **vibration working in game**, while reporting movement below 10 FPS, loading stalls and random indoor drops. The area appeared to be Nexus, but its exact identity is unconfirmed. The session ended normally when closed. An earlier Outpost Passage replay established movement and camera control, with black flickering and severe frame drops. Stable gameplay and campaign completion remain unverified; the earlier post-cutscene black-screen reproduction has not been proven fixed.
 
 ## Tested configuration
 
@@ -117,6 +117,28 @@ Newer experimental executable SHA-256:
 ```
 
 This executable and its extra cache-preparation options have not been published in this fork's source or a custom release. Use the [installation guide](Installation-and-Boot#updating-later) for precautions applicable to the available public source and consult the actual binary's documented options.
+
+### Later experimental preparation stopped — 2026-10-10
+
+A later unreleased preparation attempt was intentionally stopped after approximately 49 minutes and 6 seconds. It did not complete. Saved partial outputs and the original data were preserved, the preparation workers ended, and no device loss was reported in the preserved result. Its automatic game continuation did not run.
+
+This is elapsed time for an interrupted attempt, not the duration of a completed preparation run or a measured speedup. Partial batch progress does not establish unique successful pipeline coverage or a fully prepared cache.
+
+A subsequent local evaluation has now started in fullscreen at 1280×720, using preserved partial cache data and on-demand compilation instead of waiting for full offline preparation. The runtime reported loading stored pipeline data and adopting recorded inputs without bulk startup preparation. Early frame progression was recorded, but no visible menu/area, stable gameplay frame rate, smoothness, newly verified controller feedback or warm-restart benefit is established at this launch checkpoint. First-use compilation and stalls can remain.
+
+Preparation tool SHA-256 for this stopped attempt:
+
+```text
+507DD761777871B958FB7CE21EC6A3E9FA62E341A2B0ECD76BC1036D07758FD2
+```
+
+Experimental emulator SHA-256 for the subsequent on-demand launch:
+
+```text
+36E7F575C70A101A2E5AE87BEE6FB2468445B284D288F2F27EB83BCDEA32E450
+```
+
+The later experimental tool and its runtime options remain unreleased in this fork. The last completed gameplay and physical-vibration results above belong to the earlier gameplay candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
 
 ## Remaining coverage
 
