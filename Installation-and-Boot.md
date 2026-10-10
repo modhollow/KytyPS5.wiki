@@ -122,7 +122,7 @@ If graphics problems appear after copied caches are loaded, preserve the origina
 
 The [game's cache observations](Game-Demons-Souls#shader-preparation-and-cache-observations) distinguish completed encounter-cache results from the newer, incomplete experimental preparation attempt. No full-preparation, fullscreen-performance or warm-restart improvement is established for that newer executable.
 
-The [later experimental attempt](Game-Demons-Souls#later-experimental-preparation-stopped--2026-10-10) was stopped before full preparation finished. A subsequent local fullscreen evaluation has started with on-demand gameplay compilation and preserved partial data. Its startup record is not a new public-source feature or a completed gameplay/performance result; follow the options documented for your actual build.
+The [later experimental attempt](Game-Demons-Souls#later-experimental-preparation-stopped--2026-10-10) was stopped before full preparation finished. The first local on-demand attempt ended normally, and a replay uses a maximized window with borders and preserved partial data. The actual client/render dimensions and gameplay/performance results remain unverified. These observations are not a new public-source feature; follow the options documented for your actual build.
 
 ## Understanding shader preparation
 

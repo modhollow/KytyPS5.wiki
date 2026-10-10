@@ -140,6 +140,14 @@ Experimental emulator SHA-256 for the subsequent on-demand launch:
 
 The later experimental tool and its runtime options remain unreleased in this fork. The last completed gameplay and physical-vibration results above belong to the earlier gameplay candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
 
+### On-demand exit and replay display — 2026-10-10
+
+The first on-demand attempt ended normally after approximately 144 seconds, without an automatic deadline or reported device loss. It saved cache data and input records. Normal exit does not establish a visually verified scene or stable gameplay performance.
+
+The logs still contain long first-use events: one frame took about 13.24 seconds, with about 13.23 seconds attributed to compilation, and a compute-pipeline creation took about 9.76 seconds. These are selected logged events, not a full frame-time distribution, a matched speed comparison or proof of which worker pool caused the delay.
+
+A replay has started with the same experimental executable and copied saved cache data. Its display was changed from fullscreen to a maximized window with a title bar and borders, without restarting the game. The requested test dimensions remain 1280×720; the actual maximized client size and internal render resolution have not been measured. Visible area, controls, physical feedback, performance and warm-restart improvement remain unverified at this replay checkpoint. The stopped full preparation remains incomplete.
+
 ## Remaining coverage
 
 Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The last completed gameplay candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
