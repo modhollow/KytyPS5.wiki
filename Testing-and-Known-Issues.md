@@ -42,4 +42,43 @@ Include:
 
 Review diagnostic attachments for personal paths and credentials before posting. Do not upload game files, system modules, extracted shaders, keys, saves or driver caches. A report can describe the save’s progression state without distributing the save itself.
 
+### Copyable report template
+
+Open the [GitHub game report form](https://github.com/modhollow/KytyPS5/issues/new?template=kytyps5-game-emulation.yaml). If the form has no separate field for a detail below, put it in **Extra notes**. Copy this template to keep the information together. For unavailable or irrelevant values, write `Unknown` or `Not applicable` and explain why.
+
+```markdown
+### Build and game
+- Emulator repository / download link:
+- Release tag or source commit:
+- Executable SHA-256, if available:
+- Game title, serial and installed game version:
+- Last working / first broken build, if known:
+
+### Test environment
+- OS version and architecture:
+- CPU; GPU and driver; RAM / VRAM:
+- Output dimensions; window/fullscreen; presentation mode:
+- Validation, patches and other changed settings:
+- First encounter or warm restart; precompile status and cache origin:
+- New Game or Continue; location and progression state:
+- Controller model, USB/Bluetooth, intensity and observed feedback, if relevant:
+
+### Reproduction and result
+1. Start the listed build with the settings above.
+2. Follow these steps:
+3. Expected result:
+4. Actual result and furthest point reached:
+- Frequency and duration:
+- How the session ended; exit code / device loss, if known:
+
+### Diagnostics
+- First relevant error and preceding messages, with personal data removed:
+- Reviewed log / screenshot / video, or why diagnostics are unavailable:
+- Related public report links and additional context:
+```
+
+Describe what you observed separately from a suspected cause. For controller reports, say what you physically felt; ordinary rumble, waveform haptics, triggers and speaker output need separate descriptions when known. For performance reports, identify introductory screens versus controllable gameplay, and distinguish first-encounter compilation from a warm restart. Preserve original saves and caches; describe their state without uploading them.
+
+For a feature or documentation request, explain the problem or use case, the desired result, alternatives tried and relevant build/game context. Keep each report focused on one problem so its reproduction and resolution can be tracked clearly.
+
 Public reports are tracked on GitHub. Release notes will link public reports when a published change addresses them.
