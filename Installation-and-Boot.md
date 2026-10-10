@@ -121,3 +121,24 @@ On Windows, prefer a short, writable installation and working directory. Deeply 
 If graphics problems appear after copied caches are loaded, preserve the originals. Where the build supports an isolated cache location, compare the same scene, save and settings with an empty cache and record both results. Record the old and new build versions, executable checksums, game serial/version, GPU/driver, copied folder names and relevant cache-loading messages. A copied-cache report alone does not establish that the cache caused the fault. Do not attach game, shader or driver-cache payloads. See [reporting a problem](Testing-and-Known-Issues#reporting-a-problem).
 
 The [game's cache observations](Game-Demons-Souls#shader-preparation-and-cache-observations) distinguish completed encounter-cache results from the newer, incomplete experimental preparation attempt. No full-preparation, fullscreen-performance or warm-restart improvement is established for that newer executable.
+
+## Understanding shader preparation
+
+### Comparing preparation times
+
+Chen's release notes give the following approximate preparation times. These are reports from another fork, not measurements of this fork's public source or the unfinished local evaluation:
+
+| External release | Reported at 22 CPU threads | Reported at 8 CPU threads |
+| --- | --- | --- |
+| [v20261010](https://github.com/chenxiao07/KytyPS5/releases/tag/v20261010) | 45 minutes | 2 hours |
+| [v20261010b](https://github.com/chenxiao07/KytyPS5/releases/tag/v20261010b) | 55 minutes | 2.5 hours |
+
+The later release also reports broader indirect-draw vertex and recorded-specialization preparation. Different coverage, source versions, graphics drivers and existing caches can change the amount of work. The release notes' CPU-thread counts do not specify a complete worker configuration. These figures therefore do not establish a matched comparison, a local completion estimate or a measured scheduling improvement.
+
+### Shader inputs and complete pipelines
+
+Preparing shader inputs does not finish every GPU-specific pipeline. As a general engine example, Unity documents [build-time shader compilation](https://docs.unity3d.com/Manual/shader-compilation.html) separately from [driver preparation at runtime](https://docs.unity3d.com/Manual/shader-loading.html), which can still cause a first-use stall. This does not describe Demon's Souls' proprietary engine.
+
+Full preparation moves known work before gameplay. Preparing only a recorded scene or some inputs can shorten the initial wait while leaving compilation for later encounters. Background work also consumes resources: [Epic's pipeline precaching documentation](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine) distinguishes complete pipeline readiness from shader-only readiness and tracks work that finishes too late. These are explanatory examples, not additional features established in this fork.
+
+For a useful timing report, record the exact release, game version, GPU/driver, preparation scope, worker settings, cache reuse and completed wall time. Preserve compatible caches according to that build's documented identity checks. New states can still require compilation; no fixed duration, complete unseen-state coverage or gameplay frame rate is established here.

@@ -51,3 +51,9 @@ The experimental runtime’s changed dependency inputs were pinned to:
 The recorded experimental build uses SDL2. The current public parent’s build instructions may use different dependency versions. Other declarations appear in the pinned [.gitmodules](https://github.com/chenxiao07/KytyPS5/blob/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9/.gitmodules) and component notices.
 
 KytyPS5 retains its [GPL version 2 license](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/LICENSE), original Kyty MIT notice and component-specific notices. Chen’s pinned source includes its [license](https://github.com/chenxiao07/KytyPS5/blob/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9/LICENSE). Existing copyright and SPDX notices remain attached to the respective source files. This credit inventory supplements those notices.
+
+## Preparation documentation references
+
+The [preparation explanation](Installation-and-Boot#understanding-shader-preparation) cites Chen's [v20261010](https://github.com/chenxiao07/KytyPS5/releases/tag/v20261010) and [v20261010b](https://github.com/chenxiao07/KytyPS5/releases/tag/v20261010b) notes for externally reported timings and changed coverage. These release references do not replace the direct-source snapshot recorded above or establish that either release was imported or published here.
+
+[Unity's shader compilation](https://docs.unity3d.com/Manual/shader-compilation.html) and [shader loading](https://docs.unity3d.com/Manual/shader-loading.html), and [Epic's pipeline precaching](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine), provide general explanations of build-time variants, GPU-specific preparation and first-use/background costs. They are documentation references, not additional code imports or evidence of Demon's Souls' proprietary engine implementation.
