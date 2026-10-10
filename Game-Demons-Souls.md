@@ -2,6 +2,8 @@
 
 Last updated: **2026-10-10**.
 
+For setup and launch commands, see [installation and boot](Installation-and-Boot).
+
 An unreleased experimental integration renders the opening narration. The tester reached character creation, then encountered a persistent black screen with background audio after cutscenes. The play session ended normally when closed. Progress beyond that transition, sustained controllable gameplay and campaign completion remain unverified.
 
 ## Tested configuration

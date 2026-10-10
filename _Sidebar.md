@@ -1,6 +1,7 @@
 **Demon’s Souls wiki**
 
 - [Home](Home)
+- [Installation and boot](Installation-and-Boot)
 - [Demon’s Souls](Game-Demons-Souls)
 - [Game status](Game-Status)
 - [Sources and credits](Sources-and-Credits)

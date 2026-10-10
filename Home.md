@@ -8,6 +8,7 @@ The public fork currently contains upstream source at [`1cfb9522`](https://githu
 
 | Page | Contents |
 | --- | --- |
+| [Installation and boot](Installation-and-Boot) | Availability, Windows build/install, game layout, launcher and command-line launch |
 | [Demon’s Souls](Game-Demons-Souls) | Tested version, hardware, settings, run history and shader/cache observations |
 | [Game status](Game-Status) | Compact compatibility summary and limits |
 | [Sources and credits](Sources-and-Credits) | Repositories used, pinned source revisions, reference-only projects and license notices |
@@ -15,4 +16,4 @@ The public fork currently contains upstream source at [`1cfb9522`](https://githu
 
 Report problems with a published version in [this fork’s GitHub Issues](https://github.com/modhollow/KytyPS5/issues). Include its version or commit, game serial/version, hardware, settings and reproduction steps. See the [reporting guide](Testing-and-Known-Issues#reporting-a-problem) before attaching diagnostics.
 
-Game files, system software, shaders extracted from games, saves and driver-cache payloads are not distributed by this wiki. Tests use a legally obtained game copy. For general build instructions, consult the [repository README](https://github.com/modhollow/KytyPS5/blob/main/README.md).
+Start with [installation and boot](Installation-and-Boot) to prepare the emulator and add your own game copy. Game files, system software, shaders extracted from games, saves and driver-cache payloads are not distributed by this wiki. Tests use a legally obtained game copy. For general build instructions, consult the [repository README](https://github.com/modhollow/KytyPS5/blob/main/README.md).
