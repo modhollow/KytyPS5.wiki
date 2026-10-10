@@ -13,6 +13,7 @@ The public fork currently contains upstream source at [`1cfb9522`](https://githu
 | [Game status](Game-Status) | Compact compatibility summary and limits |
 | [Sources and credits](Sources-and-Credits) | Repositories used, pinned source revisions, reference-only projects and license notices |
 | [Testing and known issues](Testing-and-Known-Issues) | Progression, stutter, controller feedback, area coverage and useful bug reports |
+| [Revision history](Revision-History) | Dated documentation changes and published-version notes |
 
 Report problems with a published version in [this fork’s GitHub Issues](https://github.com/modhollow/KytyPS5/issues). Include its version or commit, game serial/version, hardware, settings and reproduction steps. See the [reporting guide](Testing-and-Known-Issues#reporting-a-problem) before attaching diagnostics.
 
