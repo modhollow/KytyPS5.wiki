@@ -1,0 +1,18 @@
+# KytyPS5 — Demon’s Souls
+
+This wiki documents Demon’s Souls testing and source references for [modhollow/KytyPS5](https://github.com/modhollow/KytyPS5), a fork of [KytyPS5/KytyPS5](https://github.com/KytyPS5/KytyPS5).
+
+**Current status, 2026-10-10:** an unreleased experimental build renders the opening narration and reached character creation by tester report. A persistent black screen with audio followed the cutscenes. Sustained gameplay, area traversal and campaign completion are unverified.
+
+The public fork currently contains upstream source at [`1cfb9522`](https://github.com/modhollow/KytyPS5/commit/1cfb9522a338661bb72e45af40792688522485ba). It does **not** contain the experimental integration described in these test results. No custom version or binary release has been uploaded. Updated versions will be published after build, regression and game verification; publication will include source references and checksums.
+
+| Page | Contents |
+| --- | --- |
+| [Demon’s Souls](Game-Demons-Souls) | Tested version, hardware, settings, run history and shader/cache observations |
+| [Game status](Game-Status) | Compact compatibility summary and limits |
+| [Sources and credits](Sources-and-Credits) | Repositories used, pinned source revisions, reference-only projects and license notices |
+| [Testing and known issues](Testing-and-Known-Issues) | Progression, stutter, controller feedback, area coverage and useful bug reports |
+
+Report problems with a published version in [this fork’s GitHub Issues](https://github.com/modhollow/KytyPS5/issues). Include its version or commit, game serial/version, hardware, settings and reproduction steps. See the [reporting guide](Testing-and-Known-Issues#reporting-a-problem) before attaching diagnostics.
+
+Game files, system software, shaders extracted from games, saves and driver-cache payloads are not distributed by this wiki. Tests use a legally obtained game copy. For general build instructions, consult the [repository README](https://github.com/modhollow/KytyPS5/blob/main/README.md).
