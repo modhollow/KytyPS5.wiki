@@ -6,17 +6,17 @@ Install KytyPS5 on Windows and add your own legally obtained Demon’s Souls PS5
 
 ### Published Windows package
 
-1. Open [Demon’s Souls preview 1](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.1) and download **KytyPS5-v0.3.0-demons-souls-preview.1-windows-x64.zip** and **SHA256SUMS**.
-2. Compare the ZIP’s SHA256 with its entry in SHA256SUMS:
+1. Open [Demon’s Souls preview 2](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2) and download **KytyPS5-v0.3.0-demons-souls-preview.2-windows-x64.zip** and **SHA256SUMS.txt**. Preview 1 remains available on the [releases page](https://github.com/modhollow/KytyPS5/releases).
+2. Compare the ZIP’s SHA256 with its entry in SHA256SUMS.txt:
 
 ```powershell
-Get-FileHash ".\KytyPS5-v0.3.0-demons-souls-preview.1-windows-x64.zip" -Algorithm SHA256
+Get-FileHash ".\KytyPS5-v0.3.0-demons-souls-preview.2-windows-x64.zip" -Algorithm SHA256
 ```
 
 3. Extract the complete ZIP into a short, writable folder. Keep its executables, DLLs, Qt plugins, scripts, profile and license notices together. Launch from the extracted folder.
 4. Install the x64 [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed, including for missing MSVCP140.dll or VCRUNTIME140.dll errors.
 
-The package requires Windows x64, an **x86-64-v3 CPU** with AVX2, FMA and BMI2, and a Vulkan-capable graphics driver. Tested hardware is listed on the [game page](Game-Demons-Souls#preview-1-test--2026-10-11); that hardware record is separate from minimum requirements. No game, system software, keys, saves, extracted shaders or driver caches are included.
+The package requires Windows x64, an **x86-64-v3 CPU** with AVX2, FMA and BMI2, and a Vulkan-capable graphics driver. Tested hardware is listed on the [game page](Game-Demons-Souls#preview-2-test--2026-10-11); that hardware record is separate from minimum requirements. No game, system software, keys, saves, extracted shaders or driver caches are included.
 
 ### Build the available Windows source
 
@@ -25,15 +25,17 @@ Install Git, CMake 3.22.1 or newer, Ninja, Python 3, the Vulkan SDK, and Visual 
 Open Developer PowerShell for VS 2022 with an x64 environment, then clone the tagged source and initialize dependencies:
 
 ```powershell
-git clone https://github.com/modhollow/KytyPS5.git
+git -c core.autocrlf=false clone https://github.com/modhollow/KytyPS5.git
 Set-Location .\KytyPS5
-git checkout --detach v0.3.0-demons-souls-preview.1
+git checkout --detach v0.3.0-demons-souls-preview.2
 git submodule update --init --recursive
 $qtPrefix = Read-Host "Qt 6.10.3 MSVC 2022 64-bit installation directory"
 cmake -S . -B _Build/windows -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH="$qtPrefix" -DKYTY_MARCH=x86-64-v3 -DKYTY_BUILD_ORIGIN=Fork -DKYTY_BUILD_REPOSITORY=modhollow/KytyPS5
 cmake --build _Build/windows --target kyty_emulator launcher kyty_shader_precompile
 cmake --install _Build/windows --prefix _Build/windows/install
 ```
+
+The `core.autocrlf=false` clone keeps the source line endings the release used. The shader-cache identity is computed from source files, so a checkout with Windows line endings gives a different identity, and that build will not reuse the release’s caches.
 
 Continue only when each command succeeds. Configuration downloads dependency inputs. The installed Qt application and runtime libraries are under `_Build/windows/install`; the separately built preparation tool is under `_Build/windows`. Source build scripts and their defaults are documented in the [tagged README](https://github.com/modhollow/KytyPS5/blob/635289e89b89bb689ecc48779c139b3f4d97748e/README.md). The release’s corresponding-source archive supplies the complete implementation, pinned dependency sources and notices for redistribution.
 

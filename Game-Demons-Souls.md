@@ -2,6 +2,21 @@
 
 Last updated: **2026-10-11**. For setup, see [installation and boot](Installation-and-Boot); for current limitations and availability, see [Testing and Known Issues](Testing-and-Known-Issues).
 
+## Preview 2 test — 2026-10-11
+
+| Item | Verified value |
+| --- | --- |
+| Source | [b3266317](https://github.com/modhollow/KytyPS5/tree/b3266317dfc1a8f0149900653640301e274e13a0) ([release](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2)) |
+| Game | Demon’s Souls PS5, PPSA01341 version 01.007.000 |
+| Platform/hardware | Windows 11, AMD Ryzen 7 7800X3D, RTX 5080, NVIDIA 591.86 |
+| Start | Release ZIP extracted fresh; `launcher.cmd` double-clicked; package defaults (1920×1080 fullscreen, on-demand recording) |
+| Data | Copied Boletarian Palace save; a compatible cache from the previous build (888 inputs / 803 recipes, 87.6 MB of driver caches), reused without regeneration |
+| Progress | Title 60 FPS → Continue → fog load (about 5½ minutes) → play in the save’s area |
+| Play | Mostly 56–60 FPS standing; dips to 30–48 FPS and severe hitches in new areas and when fights start |
+| End | 640 seconds; normal close, exit 0; cache grew to 2,300 inputs / 2,142 pipelines |
+
+The tester reported loading and play felt the same as earlier builds. The game thread waited on 738 pipeline creations of 100 ms or more, about 350 seconds in total; the longest stalled frame was 76.6 seconds. A later start with the grown cache was reported to load the fog scene much faster; it was not timed. See [Testing and Known Issues](Testing-and-Known-Issues#preview-2--2026-10-11) for the cause of the pauses and the limits.
+
 ## Preview 1 test — 2026-10-11
 
 | Item | Verified value |

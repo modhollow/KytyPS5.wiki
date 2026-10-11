@@ -4,11 +4,40 @@ Last updated: **2026-10-11**.
 
 ## Available source and releases
 
+[Demon’s Souls preview 2](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2) is the current release, built from [`b3266317`](https://github.com/modhollow/KytyPS5/tree/b3266317dfc1a8f0149900653640301e274e13a0). It is preview 1's source plus four changes:
+- native Windows paths for pipeline-cache files;
+- pipeline-binary files saved and opened past the 260-character path limit;
+- a cooler default for the optional precompile;
+- an opt-in pipeline-creation trace for stall reports.
+
+It ships the Windows x64 package, corresponding source and SHA256SUMS. Its shader-cache identity is unchanged from the previous build, so compatible caches are reused with the same GPU and driver.
+
+This fork's `main` branch is now level with upstream KytyPS5 `main` and includes preview 2. The Demon's Souls integration is based on an older upstream snapshot, so only upstream changes that fit it were taken into `main`: load exec, PlayGo `plgx` chunks, `sceAgcSetNop` and private-format byte sizes. HDR output, the newer launcher layout and upstream's newer shader-recompiler and renderer changes are not part of this fork yet. Rebasing the Demon's Souls work onto current upstream is planned.
+
 [Demon’s Souls preview 1](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.1) is this fork’s first custom Windows release. Its [tested source `635289e8`](https://github.com/modhollow/KytyPS5/tree/635289e89b89bb689ecc48779c139b3f4d97748e) includes the complete Chen integration and general controller, cache, memory and build corrections. Windows x64, corresponding source with pinned dependencies and notices, and SHA256SUMS are provided together. Follow [installation and boot](Installation-and-Boot).
 
 The complete [Chen source scope](Sources-and-Credits#chen-implementation-scope) includes the original 75aa4b9e snapshot and eight later commits through e019e72d. The public vibration-intensity slider predates this update. Controller regression tests and intensity 100 in the profile do not establish a new physical-vibration observation in this preview. Earlier local physical feedback is kept in the [historical run record](Game-Demons-Souls#indoor-hub-and-confirmed-controller-feedback--2026-10-10).
 
 ## Latest completed gameplay test
+
+### Preview 2 — 2026-10-11
+
+Demon’s Souls **PPSA01341 version 01.007.000**, **RTX 5080, driver 591.86**, Ryzen 7 7800X3D, Windows 11. The release ZIP was extracted fresh and started by double-clicking `launcher.cmd`, at the package defaults of 1920×1080 fullscreen. The test was set up as an upgrading user:
+- a compatible cache recorded with the previous build's source: 888 shader inputs, 803 pipeline recipes and 87.6 MB of driver caches;
+- a copied Boletarian Palace save.
+
+- **First start.** Shader-list and static-input preparation took about 80 seconds before the game window opened.
+- **Previous cache.** Reused: both driver caches and all recorded inputs loaded, and nothing was regenerated.
+- **Title screen.** 60 FPS.
+- **Fog load after Continue.** About 5½ minutes, the same as earlier builds.
+- **Play.** Mostly 56–60 FPS standing. Dips to 30–48 FPS and severe hitches when walking into new areas and when fights start.
+- **Pipeline creation the game waited on.** 738 creations of 100 ms or more, about 350 seconds in a 640-second session. The longest stalled frame was 76.6 seconds.
+- **Exit.** Normal (code 0). The cache grew to 2,300 inputs, 2,142 pipelines and 194 MB of driver caches.
+- **CPU package power.** Average 57.7 W, 95th percentile 65.4 W.
+
+The tester's verdict was that loading and play felt the same as earlier builds. This release does not shorten loads or in-game hitches. On a later start with the grown cache, the tester reported a much shorter fog load; that run was not timed.
+
+### Preview 1
 
 This section describes the **published preview 1**. The newer unreleased fullscreen checkpoint is recorded separately below.
 
@@ -24,15 +53,49 @@ The first run, using fresh application caches, remained at the Bluepoint screen 
 
 The restart loaded 149 recorded shader inputs, 144 pipeline recipes and both application-managed driver-cache files. On exit it recorded 888 inputs and 803 recipes. These are loaded/saved counts, not counts of successful cache hits. The second run reached more content, so its duration is not a matched loading-speed comparison. New-content pipeline creation still included a synchronous compute creation span of 22.6 seconds and a coarse compile-associated frame pause of 47.4 seconds. Those spans include work and waits; no exclusive driver-compiler time or stable gameplay FPS is established. The earlier Bluepoint stall persisted after compilation stopped, and its cause remains unresolved.
 
+**Where the pauses come from, 2026-10-11.** A traced run of a development build at the same settings reached Boletarian Palace 1-1. It recorded every pipeline creation the game waited on:
+- Over 350 seconds the game thread waited on **742 creations, 224.5 seconds in total**. The fog load after Continue is mostly this.
+- They were built one at a time: about 0.41 seconds per compute pipeline and 0.20 seconds per graphics pipeline, with the slowest at 2.94 seconds.
+- The thread was busy compiling (CPU time 95% of wall time) while the rest of the CPU was under-used.
+
+The same path causes the hitches when new areas or effects appear. Building the pipelines a scene needs in parallel is the next planned change; no build includes it yet.
+
 Boletarian Palace 1-1 entry is prepared in a separate test-save copy with a valid checksum. It has **not been launched or verified** in this checkpoint. Original saves are preserved. A repeatable same-area stand/walk/camera test and warmed restart are needed before claiming a performance improvement.
 
 ### GPU-assisted shader translation
 
 GPU execution of a new batched guest decoder or translator is a research option. The existing compiler cannot simply be moved by a setting. Vulkan performs native compilation/linking through pipeline creation; device-generated commands bind pipelines or shader objects already available in execution sets. From these API contracts, there is no standard device-side command that invokes the vendor pipeline compiler for arbitrary new guest shaders. See [shader modules](https://docs.vulkan.org/tutorial/latest/03_Drawing_a_triangle/02_Graphics_pipeline_basics/01_Shader_modules.html) and [device-generated commands](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_device_generated_commands.html).
 
-The useful GPU prototype would compare synthetic CPU/GPU decode results and include upload, synchronization and readback cost. Persistent compatible caches and finer attribution of cache lookup, translation, layout work and driver creation remain necessary. [Shader-module identifiers](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_shader_module_identifier.html) can avoid regenerating SPIR-V on compatible driver-cache hits, with normal compilation fallback on a miss; support and integration have not been verified in this candidate. No GPU compiler or measured benefit is available in preview 1 from this research.
+**Experiment result, 2026-10-11.** A standalone research prototype translated small guest scalar programs into complete Vulkan compute shaders on the GPU. It is not part of any build. Each program was a straight-line sequence of 32-bit move, add, subtract, xor and multiply instructions; anything else was rejected explicitly.
+
+The test system was an RTX 5080 with NVIDIA 591.86 and a Ryzen 7 7800X3D. On it, the GPU-generated shaders were:
+- byte-identical to a CPU implementation of the same translation for all 4,112 accepted programs,
+- valid under the SPIR-V validator,
+- correct when executed: 528 of the 4,112 accepted synthetic programs were run and read back exactly, including overflow, borrow, literal and register-overwrite cases.
+
+A deliberately broken translator still produced valid SPIR-V but failed execution. Execution checks are required, not just validation.
+
+The GPU path did not reduce CPU cost. Translating one program on one CPU core took about 3 microseconds. The GPU took about 0.26 ms for the same work, counting upload, submission, synchronization and readback. With 16,384 programs at once, the GPU only matched one CPU core, and 16 CPU threads were about 6.7 times faster.
+
+Translation is also not the expensive step. Creating a Vulkan pipeline from each tiny generated shader still ran on the CPU and took about 12 ms when the driver had not seen it before. With the driver cache warm it took about 0.04 ms.
+
+Moving translation to the GPU therefore adds latency and leaves the dominant pipeline-creation cost in place. The CPU translator remains the supported path. Work continues on finer attribution of slow pipeline creation and on persistent cache reuse. This covered only the small instruction subset above, not real game shaders, so it is not a gameplay performance result.
+
+The useful GPU prototype compared synthetic CPU/GPU results and included upload, synchronization and readback cost. Persistent compatible caches and finer attribution of cache lookup, translation, layout work and driver creation remain necessary. [Shader-module identifiers](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_shader_module_identifier.html) can avoid regenerating SPIR-V on compatible driver-cache hits, with normal compilation fallback on a miss; support and integration have not been verified in this candidate. No GPU compiler is included in preview 1, and this research measured no benefit from one.
 
 ## Known limitations
+
+**Preview 2** shares preview 1's limits below. Its own test (above) adds and confirms:
+
+| Area | Preview 2 result | Remaining limits |
+| --- | --- | --- |
+| Progression | Continue → fog load → Boletarian Palace 1-1 play at 1920×1080 fullscreen | Combat beyond the first enemies, other areas and campaign progress unverified |
+| Loading and performance | Fog load about 5½ minutes; mostly 56–60 FPS standing, severe hitches in new areas and fights | Caused by pipeline creation on the game thread; unchanged in this release |
+| Caches | A compatible cache from the previous build was reused; the shader-cache identity is unchanged | Caches remain GPU- and driver-specific |
+| Display | 1920×1080 fullscreen renders | **Windowed 1920×1080 on a 1920×1080 desktop can stay black** while the game runs; use fullscreen or a smaller window |
+| Launchers | `launcher.cmd` started from Explorer works | **Started from a PowerShell 7 window, Play fails** ("Get-FileHash is not recognized"); the Qt launcher **drops unknown settings** from the shared `C:\ProgramData\Kyty\Kyty.ini` when it saves, so back that file up |
+| Precompile | Defaults to the physical cores less one at reduced power; on the test PC, peak CPU power fell from 71 W to 50 W for the same work | A full precompile takes roughly twice as long (estimate); `-FullSpeed` restores the old behaviour |
+| Build/package checks | Windows: 19 tests, installation, isolated loader start; Linux (no Qt): 19 tests | Hosted macOS build still fails; no macOS or Linux package |
 
 The table below describes the published preview 1; the separate local candidate is scoped above.
 
