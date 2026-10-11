@@ -160,6 +160,8 @@ After 300 seconds from launch, four thresholded slow frames remained, ranging fr
 
 The complete preparation attempt remains interrupted. Further live testing is on hold until additional improvements have been implemented and verified; this diagnostic result does not establish a fix. This candidate has not been uploaded as public source or a custom release, and no warm-restart benefit has been verified.
 
+Pipeline-reuse research remains experimental. See [understanding cache reuse reports](Testing-and-Known-Issues#understanding-cache-reuse-reports) for the distinction between loaded entries, saved data and successful in-game reuse. No new real-driver reuse, gameplay improvement or warm-restart benefit has been verified since this completed replay.
+
 ## Remaining coverage
 
 Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The earlier controller-feedback candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.

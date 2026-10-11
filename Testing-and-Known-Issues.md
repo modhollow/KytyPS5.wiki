@@ -23,6 +23,16 @@ A visible opening screen, a valid save checksum or a passing subset of regressio
 
 The latest [Nexus replay](Game-Demons-Souls#nexus-replay-and-unresolved-stutters--2026-10-10) ended normally after about 401 seconds. Its tester still reported lag after warming. The 100-millisecond-thresholded logs contain 76 slow frames, including a 45.489-second frame, and four slow frames after 300 seconds. The run includes loading and gameplay without exact movement timestamps; these figures establish neither average FPS nor a fix. Further live testing is on hold until improvements have been implemented and verified.
 
+## Understanding cache reuse reports
+
+Pipeline reuse remains under investigation in the unreleased local test build. Existing logs and bounded cache experiments do not establish successful reuse for every requested pipeline or a reduction in Nexus movement stutters.
+
+Loaded entry counts, bytes on disk and saved shader recordings show that data is available or was written. They are not counts of successful in-game cache hits. Repeated shader or program labels also do not establish that the complete requested pipeline state was identical. The current records do not provide that per-request mapping.
+
+Compilation scope durations can include work and waits; they do not isolate the cause of each pause. Separate loading from controllable gameplay and record timestamps for repeated movement or camera actions. Thresholded slow-frame logs omit faster frames, so they cannot supply average FPS or a complete frame-time distribution.
+
+For a reuse report, identify the exact executable/version, game version, GPU/driver, settings and whether the same data was reused on restart. Repeat the same location and actions before comparing results. Distinguish actual reported cache hits, when your build exposes them, from entries loaded or files saved. Follow your build's documented options and preserve original saves and caches.
+
 ## Repeating a comparison
 
 Record the executable/version, game serial/version, GPU and driver, output resolution, presentation mode and relevant validation settings. For a cache comparison, repeat the same location and actions, distinguishing first encounter from restart with the same caches. Keep original saves backed up and use separate copies for area tests.
