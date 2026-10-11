@@ -10,11 +10,31 @@ The complete [Chen source scope](Sources-and-Credits#chen-implementation-scope) 
 
 ## Latest completed gameplay test
 
+This section describes the **published preview 1**. The newer unreleased fullscreen checkpoint is recorded separately below.
+
 The exact preview build reached the title, main menu, Continue/Continue Offline, and **Nexus** with Demon’s Souls **PPSA01341 version 01.007.000** on an **RTX 5080, driver 591.86**. Screenshot comparisons verified **player movement and camera response**. The test ran **604.662 seconds** and ended through a normal close request at its planned limit: exit 0, no device loss, no forced game cleanup.
 
 The measured game client remained a **fixed 1280×720 bordered window**. A maximize request did not enlarge it. This measures the client window, not the guest’s internal raster. The test used fresh matching caches, on-demand recording, prefetch disabled, vibration intensity 100, and the supplied fog/culling overrides. Cold startup and Continue took minutes while pipelines compiled. See the [preview run record](Game-Demons-Souls#preview-1-test--2026-10-11).
 
+## Local fullscreen test — 2026-10-11
+
+A newer **unreleased local candidate** was tested with Demon’s Souls PPSA01341 version 01.007.000 on an RTX 5080, NVIDIA driver 591.86 and Ryzen 7 7800X3D. The captured client was **1920×1080 in borderless desktop fullscreen**. This confirms the window extent; internal rendering resolution remains unverified. These results do not change preview 1’s measured configuration or certify its fullscreen behavior.
+
+The first run, using fresh application caches, remained at the Bluepoint screen and closed normally after 498.290 seconds. A second run with the same executable, initial save and application-cache directory passed that screen and visibly reached Nexus character/world/HUD. It closed normally on request after 557.781 seconds. Both returned exit 0 without reported device loss. Neither used a full precompile; the host-global driver cache was not cleared.
+
+The restart loaded 149 recorded shader inputs, 144 pipeline recipes and both application-managed driver-cache files. On exit it recorded 888 inputs and 803 recipes. These are loaded/saved counts, not counts of successful cache hits. The second run reached more content, so its duration is not a matched loading-speed comparison. New-content pipeline creation still included a synchronous compute creation span of 22.6 seconds and a coarse compile-associated frame pause of 47.4 seconds. Those spans include work and waits; no exclusive driver-compiler time or stable gameplay FPS is established. The earlier Bluepoint stall persisted after compilation stopped, and its cause remains unresolved.
+
+Boletarian Palace 1-1 entry is prepared in a separate test-save copy with a valid checksum. It has **not been launched or verified** in this checkpoint. Original saves are preserved. A repeatable same-area stand/walk/camera test and warmed restart are needed before claiming a performance improvement.
+
+### GPU-assisted shader translation
+
+GPU execution of a new batched guest decoder or translator is a research option. The existing compiler cannot simply be moved by a setting. Vulkan performs native compilation/linking through pipeline creation; device-generated commands bind pipelines or shader objects already available in execution sets. From these API contracts, there is no standard device-side command that invokes the vendor pipeline compiler for arbitrary new guest shaders. See [shader modules](https://docs.vulkan.org/tutorial/latest/03_Drawing_a_triangle/02_Graphics_pipeline_basics/01_Shader_modules.html) and [device-generated commands](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_device_generated_commands.html).
+
+The useful GPU prototype would compare synthetic CPU/GPU decode results and include upload, synchronization and readback cost. Persistent compatible caches and finer attribution of cache lookup, translation, layout work and driver creation remain necessary. [Shader-module identifiers](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_shader_module_identifier.html) can avoid regenerating SPIR-V on compatible driver-cache hits, with normal compilation fallback on a miss; support and integration have not been verified in this candidate. No GPU compiler or measured benefit is available in preview 1 from this research.
+
 ## Known limitations
+
+The table below describes the published preview 1; the separate local candidate is scoped above.
 
 | Area | Verified result | Remaining limits |
 | --- | --- | --- |

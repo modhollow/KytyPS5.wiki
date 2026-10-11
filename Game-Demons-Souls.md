@@ -20,6 +20,10 @@ Cold startup and Continue required minutes while pipelines compiled. Shader-tabl
 
 Windows/Linux build-and-test, five GPU regression groups and isolated Windows CLI/Qt startup checks passed for this exact source. The hidden Qt check required a controlled stop, separately from the game’s normal exit. See [the compatibility table](Testing-and-Known-Issues#known-limitations) for the scope of each result.
 
+## Unreleased 1080p fullscreen checkpoint — 2026-10-11
+
+A separate newer local candidate reached Nexus character/world/HUD in a captured 1920×1080 borderless fullscreen client after reusing application caches, without a full precompile. The initial fresh-cache run remained at Bluepoint; both tests closed normally without reported device loss. New-content creation hitches remain. No stable FPS or complete controlled-route comparison was measured. Boletarian Palace 1-1 is prepared only, with loading and gameplay still unverified. See [the scoped test and GPU-translation findings](Testing-and-Known-Issues#local-fullscreen-test--2026-10-11). These observations do not certify the released preview’s fullscreen behavior; preview 1 remains the available release.
+
 ## Tested configuration
 
 The following configuration belongs to earlier local experiments; each recorded run retains its actual settings.
