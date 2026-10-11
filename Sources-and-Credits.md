@@ -7,9 +7,17 @@ This inventory records source snapshots examined or used on **2026-10-10**. Pinn
 | Repository | Role | Source used |
 | --- | --- | --- |
 | [KytyPS5/KytyPS5](https://github.com/KytyPS5/KytyPS5) | Public parent and ongoing project | The initial [modhollow fork](https://github.com/modhollow/KytyPS5) matches [`1cfb9522`](https://github.com/KytyPS5/KytyPS5/tree/1cfb9522a338661bb72e45af40792688522485ba). An earlier [`307fdcf7`](https://github.com/KytyPS5/KytyPS5/tree/307fdcf7ad5d9d15b5966288fcc598ac9dbca188) snapshot was also used in the local test lineage. |
-| [chenxiao07/KytyPS5](https://github.com/chenxiao07/KytyPS5/tree/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9) | Direct runtime/tooling source for the unreleased experiment | Snapshot `75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9`: renderer, shaders, memory paths, shader seeds/precompiler, cache handling and local tools. This source was compiled locally. The experimental integration is not uploaded to the public fork. |
+| [chenxiao07/KytyPS5](https://github.com/chenxiao07/KytyPS5/tree/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9) | Primary Demon’s Souls implementation reference and direct runtime/tooling source for the local test build | Snapshot `75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9`: renderer, shaders, memory paths, shader seeds/precompiler, cache handling and local tools. This source was compiled locally. See [source and release status](Testing-and-Known-Issues#available-source-and-releases). |
 | [InoriRus/Kyty](https://github.com/InoriRus/Kyty) | Original project foundation | KytyPS5 derives from the original Kyty project. Its MIT copyright/license notice is retained in [LICENSES/Kyty-MIT.txt](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/LICENSES/Kyty-MIT.txt). |
 | [shadps4-emu/shadPS4](https://github.com/shadps4-emu/shadPS4) | Inherited implementation and reference credit | The Chen [red-zone patcher](https://github.com/chenxiao07/KytyPS5/blob/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9/src/loader/redZonePatcher.cpp) and [fault-processing shader](https://github.com/chenxiao07/KytyPS5/blob/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9/src/graphics/host_gpu/shaders/fault_buffer_process.comp) retain shadPS4 copyright/SPDX headers. Its [README](https://github.com/chenxiao07/KytyPS5/blob/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9/README.md) also credits memory-model and AVPlayer references. |
+
+## Chen implementation scope
+
+Chen’s fork is the primary implementation reference for this project’s Demon’s Souls work. The initial local import kept its complete runtime, tooling and test sources at the pinned `75aa4b9e` snapshot.
+
+The [newer Chen snapshot `e019e72d`](https://github.com/chenxiao07/KytyPS5/tree/e019e72d051e856031fc5bd0472838116bd2afe1) contains [eight further commits](https://github.com/chenxiao07/KytyPS5/compare/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9...e019e72d051e856031fc5bd0472838116bd2afe1), affecting ten files: scheduling, table and draw prefetch, buffer uploads, deferred table variants, image reuse, profiling controls and scene-node handling.
+
+The source inventory covers the complete coherent Demon’s Souls integration, including runtime/tooling, dependencies and original component notices. [Testing and Known Issues](Testing-and-Known-Issues#available-source-and-releases) records its current verification and publication status separately from these source credits.
 
 ## Additional repositories examined
 

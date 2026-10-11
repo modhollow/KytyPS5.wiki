@@ -1,22 +1,34 @@
 # KytyPS5 — Demon’s Souls
 
-This wiki documents Demon’s Souls testing and source references for [modhollow/KytyPS5](https://github.com/modhollow/KytyPS5), a fork of [KytyPS5/KytyPS5](https://github.com/KytyPS5/KytyPS5).
+KytyPS5 is a PS5 emulator. This fork focuses on Demon’s Souls, with Windows build and launch instructions, controller configuration, and shader/cache documentation.
 
-**Development and testing focus: Demon’s Souls only.** See the [game status](Game-Status) and [known issues](Testing-and-Known-Issues) for current progress and limits.
+**Development and testing focus: Demon’s Souls only.**
 
-**Latest recorded result, 2026-10-10:** a locally built, unreleased experimental candidate rendered an indoor hub with the character, HUD and NPCs at 1280×720. The tester confirmed **vibration working in game**, but movement remained below 10 FPS, with loading stalls and random indoor drops. The area appeared to be Nexus; its exact name remains unconfirmed. The session ended normally when closed. Earlier Outpost movement/camera confirmation, black flickering and the post-cutscene black-screen failure remain in the run history. Stable gameplay and campaign completion are unverified.
+[Source code](https://github.com/modhollow/KytyPS5) · [Releases](https://github.com/modhollow/KytyPS5/releases) · [Report a bug](https://github.com/modhollow/KytyPS5/issues/new/choose)
 
-The public fork currently contains upstream source at [`1cfb9522`](https://github.com/modhollow/KytyPS5/commit/1cfb9522a338661bb72e45af40792688522485ba). It does **not** contain the experimental integration described in these test results. No custom version or binary release has been uploaded. Updated versions will be published after build, regression and game verification; publication will include source references and checksums.
+## Build and boot
 
-| Page | Contents |
+1. **Build the Windows emulator:** follow the [toolchain, build and install commands](Installation-and-Boot#build-the-available-windows-source).
+2. **Add your game copy:** use the [Demon’s Souls game-directory layout](Installation-and-Boot#2-prepare-your-game-directory).
+3. **Launch the game:** follow the [launcher steps](Installation-and-Boot#3-boot-through-the-launcher) or the [PowerShell launch command](Installation-and-Boot#4-boot-from-powershell).
+
+## Project and source credits
+
+[modhollow/KytyPS5](https://github.com/modhollow/KytyPS5) is a fork of [KytyPS5/KytyPS5](https://github.com/KytyPS5/KytyPS5), based on the original [InoriRus/Kyty](https://github.com/InoriRus/Kyty) project. [Chen’s KytyPS5 fork](https://github.com/chenxiao07/KytyPS5) is the primary implementation reference for this project’s Demon’s Souls work.
+
+The [sources and credits inventory](Sources-and-Credits) identifies the source snapshots used, inherited shadPS4 code, additional reference repositories, dependencies and license notices.
+
+## Wiki guides
+
+| Page | What it contains |
 | --- | --- |
-| [Installation and boot](Installation-and-Boot) | Availability, Windows build/install, game layout, launcher and command-line launch |
-| [Demon’s Souls](Game-Demons-Souls) | Tested version, hardware, settings, run history and shader/cache observations |
-| [Game status](Game-Status) | Compact compatibility summary and limits |
-| [Sources and credits](Sources-and-Credits) | Repositories used, pinned source revisions, reference-only projects and license notices |
-| [Testing and known issues](Testing-and-Known-Issues) | Progression, stutter, controller feedback, area coverage and useful bug reports |
-| [Revision history](Revision-History) | Dated documentation changes and published-version notes |
+| [Installation and boot](Installation-and-Boot) | Windows requirements, build/install commands, game files, launcher and PowerShell setup |
+| [Demon’s Souls](Game-Demons-Souls) | Game version, hardware/configuration and dated run records |
+| [Game status](Game-Status) | Recorded game progression and compatibility summary |
+| [Testing and known issues](Testing-and-Known-Issues) | Test results, unresolved problems, source/release status and the issue-report template |
+| [Sources and credits](Sources-and-Credits) | Chen, Kyty and shadPS4 provenance, reference projects, pinned revisions and licenses |
+| [Revision history](Revision-History) | Documentation changes and published-version notes |
 
-Report problems with a published version in [this fork’s GitHub Issues](https://github.com/modhollow/KytyPS5/issues). Include its version or commit, game serial/version, hardware, settings and reproduction steps. See the [reporting guide](Testing-and-Known-Issues#reporting-a-problem) before attaching diagnostics.
+## Report a problem
 
-Start with [installation and boot](Installation-and-Boot) to prepare the emulator and add your own game copy. Game files, system software, shaders extracted from games, saves and driver-cache payloads are not distributed by this wiki. Tests use a legally obtained game copy. For general build instructions, consult the [repository README](https://github.com/modhollow/KytyPS5/blob/main/README.md).
+Use [this fork’s GitHub issue form](https://github.com/modhollow/KytyPS5/issues/new/choose). Include the version or commit, game version, CPU/GPU/driver, settings and steps to reproduce. The [reporting guide](Testing-and-Known-Issues#reporting-a-problem) provides the full checklist and a copyable template.

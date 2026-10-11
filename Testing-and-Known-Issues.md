@@ -1,6 +1,22 @@
 # Testing and known issues
 
-Last updated: **2026-10-10**. The current test results concern an unreleased experimental build. No custom binary release is available from this fork yet.
+Last updated: **2026-10-10**.
+
+## Available source and releases
+
+The public fork contains the parent source at [`1cfb9522`](https://github.com/modhollow/KytyPS5/commit/1cfb9522a338661bb72e45af40792688522485ba). It does not contain the Chen-based integration described in the local test records. No custom source version or binary release has been uploaded yet.
+
+The complete Chen-based Demon’s Souls integration is being prepared for this fork’s first preview release. Its original `75aa4b9e` source and [eight newer commits through `e019e72d`](Sources-and-Credits#chen-implementation-scope) are distinguished from the current public source. The updated integration remains under review and verification; the earlier game results do not establish its gameplay or performance.
+
+The [vibration-intensity setting](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/launcher/src/configurationEditDialog.cpp#L150) is already present in the public source. The physical-feedback result below concerns a separate earlier local build, and the newer haptic-sample correction has not been published. An existing slider, observed feedback and a verified correction are different results.
+
+## Latest completed gameplay test
+
+The tester confirmed **Nexus reached** in the latest completed replay on **2026-10-10**. It ran for **400.631 seconds**, ended normally with exit code 0, and reported no device loss. It used a maximized bordered window after requesting 1280×720; the actual client and game-render dimensions were not measured.
+
+Nexus **remained laggy after warming**. The 100-millisecond-thresholded logs contain **76 slow frames**, including a **45.489-second** frame and four slow frames after 300 seconds. Loading and gameplay have no exact movement timestamps, and faster frames are absent from these logs. The figures establish neither average gameplay FPS nor a performance fix. See the [complete Nexus run record](Game-Demons-Souls#nexus-replay-and-unresolved-stutters--2026-10-10).
+
+The earlier indoor-hub identity was uncertain at the time; the later Nexus confirmation is the current progression record. The newer replay supplied no new physical-feedback observation. Further live testing awaits implemented and verified improvements.
 
 ## Known limitations
 
@@ -20,8 +36,6 @@ The earlier Outpost tester report was below 10 FPS while moving, up to 40 statio
 Physical sensation was confirmed for that earlier controller-feedback candidate; the newer Nexus replay supplied no new feedback observation. The result does not distinguish ordinary rumble from waveform haptics, and must not be read as verification of adaptive triggers, controller speaker output or a released feature.
 
 A visible opening screen, a valid save checksum or a passing subset of regression tests is insufficient to label the game fully playable. Future version notes will identify the exact build, supported progress and unresolved limits.
-
-The latest [Nexus replay](Game-Demons-Souls#nexus-replay-and-unresolved-stutters--2026-10-10) ended normally after about 401 seconds. Its tester still reported lag after warming. The 100-millisecond-thresholded logs contain 76 slow frames, including a 45.489-second frame, and four slow frames after 300 seconds. The run includes loading and gameplay without exact movement timestamps; these figures establish neither average FPS nor a fix. Further live testing is on hold until improvements have been implemented and verified.
 
 ## Understanding cache reuse reports
 
