@@ -1,12 +1,29 @@
 # Demon’s Souls
 
-Last updated: **2026-10-10**.
+Last updated: **2026-10-11**. For setup, see [installation and boot](Installation-and-Boot); for current limitations and availability, see [Testing and Known Issues](Testing-and-Known-Issues).
 
-For setup and launch commands, see [installation and boot](Installation-and-Boot).
+## Preview 1 test — 2026-10-11
 
-The tester confirmed **Nexus reached** in the latest locally built, unreleased replay. The session ended normally after approximately **401 seconds**, but remained laggy after warming, with no reported improvement over the previous attempt. Earlier Outpost Passage testing established movement and camera control; a separate earlier indoor-hub candidate established physical vibration in game. Stable gameplay, Nexus traversal and campaign completion remain unverified. Earlier black flickering and the post-cutscene black-screen reproduction have not been proven fixed.
+| Item | Verified value |
+| --- | --- |
+| Source | [635289e8](https://github.com/modhollow/KytyPS5/tree/635289e89b89bb689ecc48779c139b3f4d97748e) |
+| Game | Demon’s Souls PS5, PPSA01341 version 01.007.000 |
+| Platform/hardware | Windows 11, AMD Ryzen 7 7800X3D, RTX 5080, NVIDIA591.86 |
+| Display | Requested and measured client 1280×720, fixed bordered; maximize did not enlarge it; internal raster unmeasured |
+| Profile | On-demand record, prefetch 0, intensity 100, fog_enable=false, doIndexBufferCulling=false |
+| Data | Copied save and fresh matching cache; originals preserved |
+| Progress | Title, main menu, Continue/Continue Offline, Nexus character/HUD/world |
+| Input | Screenshot comparisons after forward movement and camera rotation verified visible response |
+| End | 604.662 seconds; normal close at planned limit, exit 0/no device loss/no forced cleanup |
+
+Cold startup and Continue required minutes while pipelines compiled. Shader-table binding and image-set refusal messages remain unresolved. Title readings from 1–60 FPS and a cinematic 60 FPS sample do not establish a gameplay rate; low readings occurred after a new camera view. Combat, campaign coverage, complete rendering correctness, warm-restart improvement and fresh physical vibration were not tested. Complete first-use script preparation was not part of the direct game run. Earlier cutscene/flicker failures have not been demonstrated fixed by this run.
+
+Windows/Linux build-and-test, five GPU regression groups and isolated Windows CLI/Qt startup checks passed for this exact source. The hidden Qt check required a controlled stop, separately from the game’s normal exit. See [the compatibility table](Testing-and-Known-Issues#known-limitations) for the scope of each result.
 
 ## Tested configuration
+
+The following configuration belongs to earlier local experiments; each recorded run retains its actual settings.
+
 
 | Item | Recorded value |
 | --- | --- |
@@ -21,11 +38,14 @@ The tester confirmed **Nexus reached** in the latest locally built, unreleased r
 | Data isolation | Separate test save, configuration and cache directories |
 | Experimental source basis | [Chen snapshot `75aa4b9e`](https://github.com/chenxiao07/KytyPS5/tree/75aa4b9e5efa72d20b825afd93718ccfc1cc4fe9); see [source provenance](Sources-and-Credits) |
 
-**Early tests now use 1280×720**, following the latest testing preference. The run history identifies each session’s actual output dimensions. Window dimensions do not establish the game’s internal raster resolution or guarantee a reduction in GPU workload. This hardware identifies the tested configuration; it does not establish minimum system requirements.
+**Earlier test requests used 1280×720.** The run history identifies each session’s actual output dimensions. Window dimensions do not establish the game’s internal raster resolution or guarantee a reduction in GPU workload. This hardware identifies the tested configuration; it does not establish minimum system requirements.
 
-The experimental integration uses Chen’s coherent runtime, shader tooling and dependency payload. Its results do not establish identical behavior in an unmodified Chen checkout or in the current public fork. The full experimental source has compiled, but a resource-tracking regression remains unresolved and complete release verification is pending.
+The experimental integration uses Chen’s coherent runtime, shader tooling and dependency payload. Its results do not establish identical behavior in an unmodified Chen checkout or in another build. The regression failure and pending verification described here belong to that historical source, before the preview’s corrections and complete tests.
 
 ## Recorded runs
+
+The following dated records describe earlier local experiments. Their executable identities, settings, incomplete preparation and verification limits are historical; the preview result above is separate.
+
 
 ### Earlier local baseline — 2026-10-10
 
@@ -37,7 +57,7 @@ Executable SHA-256:
 F6FABC7374FEA6778B3AD2855F6E950081130C01A12C5633283B81B77B948745
 ```
 
-This baseline is not the public fork’s current `main`, and its failed boot does not describe that untested public revision.
+This earlier local baseline is separate from both the original public parent snapshot and the tested preview.
 
 ### Experimental opening run — 2026-10-10
 
@@ -116,7 +136,7 @@ Newer experimental executable SHA-256:
 07168585A4C95888F01C57120270CD795F77227131F1B96AC6A18338B1B271DB
 ```
 
-This executable and its extra cache-preparation options have not been published in this fork's source or a custom release. Use the [installation guide](Installation-and-Boot#updating-later) for precautions applicable to the available public source and consult the actual binary's documented options.
+This exact experimental executable was not published. The preview’s preparation tools are documented in the [installation guide](Installation-and-Boot#updating-later); these older sample results do not verify another executable.
 
 ### Later experimental preparation stopped — 2026-10-10
 
@@ -138,7 +158,7 @@ Experimental emulator SHA-256 for the subsequent on-demand launch:
 36E7F575C70A101A2E5AE87BEE6FB2468445B284D288F2F27EB83BCDEA32E450
 ```
 
-The later experimental tool and its runtime options remain unreleased in this fork. The earlier documented physical-vibration result belongs to the earlier controller-feedback candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
+That exact experimental executable was not shipped as the preview. The earlier documented physical-vibration result belongs to the earlier controller-feedback candidate. See [understanding shader preparation](Installation-and-Boot#understanding-shader-preparation) for the difference between shader inputs, complete pipelines and deferred first-use work.
 
 ### On-demand exit and replay display — 2026-10-10
 
@@ -158,14 +178,14 @@ Logs recorded only frames exceeding **100 milliseconds**: 76 slow frames across 
 
 After 300 seconds from launch, four thresholded slow frames remained, ranging from **138.6 to 347.2 milliseconds**. The largest late frame included **323.7 milliseconds** in compilation scopes. Faster frames were omitted, and exact loading, movement and scene timestamps were not recorded. These observations are not average FPS or a full frame-time distribution. Late displayed FPS does not override the tester’s report of movement lag.
 
-The complete preparation attempt remains interrupted. Further live testing is on hold until additional improvements have been implemented and verified; this diagnostic result does not establish a fix. This candidate has not been uploaded as public source or a custom release, and no warm-restart benefit has been verified.
+The complete preparation attempt remains interrupted. At that checkpoint, further live testing awaited implemented and verified improvements. The later preview verification is recorded above; these diagnostic results alone did not establish a fix. This candidate has not been uploaded as public source or a custom release, and no warm-restart benefit has been verified.
 
 Pipeline-reuse research remains experimental. See [understanding cache reuse reports](Testing-and-Known-Issues#understanding-cache-reuse-reports) for the distinction between loaded entries, saved data and successful in-game reuse. No new real-driver reuse, gameplay improvement or warm-restart benefit has been verified since this completed replay.
 
 ## Remaining coverage
 
-Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The earlier controller-feedback candidate has both focused software evidence and tester-confirmed physical vibration in game; complete acceptance and release availability remain pending. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
+Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign progression and completion remain unverified. The earlier controller-feedback candidate has both focused software evidence and tester-confirmed physical vibration in game; that observation does not verify physical feedback in the preview. Standard rumble, DualSense waveform haptics, adaptive triggers and speaker output require separate attribution and verification. Save-copy tools can prepare a map position, but a valid checksum does not establish story flags, unlocks or actual playability.
 
 DLSS reconstruction and frame generation are being investigated separately. The earlier Outpost executable had no enabled Streamline backend, and no DLSS performance benefit has been verified. No reconstruction or frame-generation result is claimed for the latest controller-feedback candidate. Generated display frames must not be presented as guest gameplay/simulation FPS. The completed test with `fog_enable=false` does not establish that the setting took effect or improved performance.
 
-See [testing and known issues](Testing-and-Known-Issues) for current limitations and [sources and credits](Sources-and-Credits) for the code and tooling used. These results describe an unreleased experiment; consult [GitHub Releases](https://github.com/modhollow/KytyPS5/releases) for any subsequently published and verified version.
+See [testing and known issues](Testing-and-Known-Issues) for current limitations and [sources and credits](Sources-and-Credits) for the code and tooling used. The dated experimental results retain their historical status; the preview record above identifies the tested release separately. Consult [GitHub Releases](https://github.com/modhollow/KytyPS5/releases) for versioned packages.

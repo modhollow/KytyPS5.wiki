@@ -1,45 +1,42 @@
 # Testing and known issues
 
-Last updated: **2026-10-10**.
+Last updated: **2026-10-11**.
 
 ## Available source and releases
 
-The public fork contains the parent source at [`1cfb9522`](https://github.com/modhollow/KytyPS5/commit/1cfb9522a338661bb72e45af40792688522485ba). It does not contain the Chen-based integration described in the local test records. No custom source version or binary release has been uploaded yet.
+[Demon’s Souls preview 1](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.1) is this fork’s first custom Windows release. Its [tested source `635289e8`](https://github.com/modhollow/KytyPS5/tree/635289e89b89bb689ecc48779c139b3f4d97748e) includes the complete Chen integration and general controller, cache, memory and build corrections. Windows x64, corresponding source with pinned dependencies and notices, and SHA256SUMS are provided together. Follow [installation and boot](Installation-and-Boot).
 
-The complete Chen-based Demon’s Souls integration is being prepared for this fork’s first preview release. Its original `75aa4b9e` source and [eight newer commits through `e019e72d`](Sources-and-Credits#chen-implementation-scope) are distinguished from the current public source. The updated integration remains under review and verification; the earlier game results do not establish its gameplay or performance.
-
-The [vibration-intensity setting](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/launcher/src/configurationEditDialog.cpp#L150) is already present in the public source. The physical-feedback result below concerns a separate earlier local build, and the newer haptic-sample correction has not been published. An existing slider, observed feedback and a verified correction are different results.
+The complete [Chen source scope](Sources-and-Credits#chen-implementation-scope) includes the original 75aa4b9e snapshot and eight later commits through e019e72d. The public vibration-intensity slider predates this update. Controller regression tests and intensity 100 in the profile do not establish a new physical-vibration observation in this preview. Earlier local physical feedback is kept in the [historical run record](Game-Demons-Souls#indoor-hub-and-confirmed-controller-feedback--2026-10-10).
 
 ## Latest completed gameplay test
 
-The tester confirmed **Nexus reached** in the latest completed replay on **2026-10-10**. It ran for **400.631 seconds**, ended normally with exit code 0, and reported no device loss. It used a maximized bordered window after requesting 1280×720; the actual client and game-render dimensions were not measured.
+The exact preview build reached the title, main menu, Continue/Continue Offline, and **Nexus** with Demon’s Souls **PPSA01341 version 01.007.000** on an **RTX 5080, driver 591.86**. Screenshot comparisons verified **player movement and camera response**. The test ran **604.662 seconds** and ended through a normal close request at its planned limit: exit 0, no device loss, no forced game cleanup.
 
-Nexus **remained laggy after warming**. The 100-millisecond-thresholded logs contain **76 slow frames**, including a **45.489-second** frame and four slow frames after 300 seconds. Loading and gameplay have no exact movement timestamps, and faster frames are absent from these logs. The figures establish neither average gameplay FPS nor a performance fix. See the [complete Nexus run record](Game-Demons-Souls#nexus-replay-and-unresolved-stutters--2026-10-10).
-
-The earlier indoor-hub identity was uncertain at the time; the later Nexus confirmation is the current progression record. The newer replay supplied no new physical-feedback observation. Further live testing awaits implemented and verified improvements.
+The measured game client remained a **fixed 1280×720 bordered window**. A maximize request did not enlarge it. This measures the client window, not the guest’s internal raster. The test used fresh matching caches, on-demand recording, prefetch disabled, vibration intensity 100, and the supplied fog/culling overrides. Cold startup and Continue took minutes while pipelines compiled. See the [preview run record](Game-Demons-Souls#preview-1-test--2026-10-11).
 
 ## Known limitations
 
-| Area | Observed result | Verification still needed |
+| Area | Verified result | Remaining limits |
 | --- | --- | --- |
-| Progression | Latest unreleased replay reached Nexus, confirmed by the tester; earlier Outpost movement/camera recorded; post-cutscene black screen remains unresolved | Original transition correction, stable sustained gameplay and campaign progress |
-| Stutter | Nexus remained laggy after warming, similar to the previous attempt; compilation-associated slow frames persisted late in the run | Verified improvements and a matched gameplay comparison; thresholded logs are not average FPS or a full frame-time distribution |
-| Controller feedback | Tester confirmed vibration working in game on the earlier completed controller-feedback candidate | Full acceptance and release availability; ordinary rumble versus waveform attribution, triggers, speaker output and latency |
-| Area testing | Intended Nexus fixture previously reached Outpost; latest replay reached Nexus, confirmed by the tester; earlier hub identity remains historically uncertain | Stable Nexus traversal, other destinations, campaign flags and unlock state; checksum alone does not prove destination |
-| Regression acceptance | `scalar_provenance`, `resource_materialization` and direct `lane_local_tests` passed; `resource_tracking` failed on indirect-image mapping | Corrected failure and complete build/test/format verification of a release candidate |
-| Cache updates and preparation | A short-folder retry recovered an earlier failed write; a later full preparation attempt was stopped incomplete; both on-demand runs ended normally, but the latest Nexus replay remained laggy after warming | Permanent path correction, complete prepared coverage, compatible-build upgrade and measured rendered-scene/warm-restart comparisons |
-| Platform coverage | Windows configuration listed on the [game page](Game-Demons-Souls) | Linux, macOS, other drivers and other GPUs |
-| Reconstruction / frame generation | DLSS research is ongoing; no enabled Streamline backend in the tested executable | Matched reconstruction inputs, safe feature integration and measured benefit; display frames and guest FPS kept separate |
+| Progression | Title, main menu, Continue Offline and Nexus; movement and camera response | Combat, other areas, campaign progress and sustained traversal unverified |
+| Loading and performance | Cold startup and Continue took minutes compiling pipelines | No stable gameplay FPS, complete frame distribution, matched improvement or warm-restart benefit established |
+| Rendering | Nexus character, HUD and world visible | Shader-table binding and image-set refusal messages remain; complete rendering correctness, earlier flicker and cutscene-transition failures not proven fixed |
+| Display | Fixed1280×720 bordered client confirmed | Maximize did not enlarge the tested client; fullscreen and internal raster dimensions unverified |
+| Controller feedback | Controller regression checks pass; intensity 100 configured | No fresh physical feedback observed in the preview; rumble, waveform haptics, adaptive triggers, speaker output and latency need separate testing |
+| First use and caches | Matching fresh cache used for direct game test; on-demand profile supplied | Complete script-first-use timing, complete offline coverage, cross-version reuse and measured cache-hit/warm benefit unverified |
+| Build/package checks | Windows: 14 targets, 12 tests and installation; Linux: 15 targets and 14 tests; five GPU groups; isolated CLI/Qt startup | Linux gameplay, other drivers/GPUs and normal interactive Qt quit unverified; hidden Qt check used a controlled stop. The hosted macOS build failed at an unsupported memory-test identifier; no macOS package is supplied |
+| Reconstruction/frame generation | No verified enabled backend or measured benefit in this preview | No DLSS or frame-generation performance claim |
 
-The earlier Outpost tester report was below 10 FPS while moving, up to 40 stationary, with black flickering. The earlier 720p controller-feedback run still had movement below 10 FPS, loading lag and random indoor drops, although the tester described it as better than 1080p and improving after warming. Neither report is a controlled performance comparison. That completed run ended normally after approximately 522 seconds when closed manually. Long logged frames demonstrate compilation contributes to some pauses; they do not prove that all low FPS or flicker is compilation. The test supplied `fog_enable=false`, without independent confirmation of its visual effect or a matched fog-related performance result.
+The [hosted macOS build](https://github.com/modhollow/KytyPS5/actions/runs/38121734437/job/114417695832) configured successfully, then failed compiling PageManagerTests.cpp because MAP_FIXED_NOREPLACE was undeclared. Later test and packaging steps were skipped. This is separate from the completed local Windows and Linux checks; it is a recorded build failure, with no macOS compatibility claim.
 
-Physical sensation was confirmed for that earlier controller-feedback candidate; the newer Nexus replay supplied no new feedback observation. The result does not distinguish ordinary rumble from waveform haptics, and must not be read as verification of adaptive triggers, controller speaker output or a released feature.
+The title-screen readings varied from 1–60 FPS; a cinematic 60 FPS sample does not establish gameplay 60 FPS. A newly viewed scene still showed low readings. The direct game launch did not measure the full first-use launcher preparation route. A menu, screenshot, save checksum or subset of tests cannot establish full playability.
 
-A visible opening screen, a valid save checksum or a passing subset of regression tests is insufficient to label the game fully playable. Future version notes will identify the exact build, supported progress and unresolved limits.
+Earlier experimental results remain in [recorded runs](Game-Demons-Souls#recorded-runs). The 400.631-second historical Nexus replay remained laggy after warming; its thresholded logs omit faster frames and precise movement timestamps. It is separate from this released preview’s test. Earlier physical vibration belongs to the earlier controller-feedback build, with channel/trigger attribution unverified.
 
 ## Understanding cache reuse reports
 
-Pipeline reuse remains under investigation in the unreleased local test build. Existing logs and bounded cache experiments do not establish successful reuse for every requested pipeline or a reduction in Nexus movement stutters.
+
+Successful pipeline reuse and its effect on gameplay still require measurements for the preview build. Existing logs and bounded cache experiments do not establish successful reuse for every requested pipeline or a reduction in Nexus movement stutters.
 
 Loaded entry counts, bytes on disk and saved shader recordings show that data is available or was written. They are not counts of successful in-game cache hits. Repeated shader or program labels also do not establish that the complete requested pipeline state was identical. The current records do not provide that per-request mapping.
 

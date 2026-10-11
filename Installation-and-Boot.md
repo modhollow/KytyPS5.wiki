@@ -1,130 +1,120 @@
 # Installation and boot
 
-These instructions cover installing KytyPS5 and starting a legally obtained **Demon’s Souls PS5** game dump on Windows. The recorded test copy is `PPSA01341`, version `01.007.000`. Other game versions have not been verified by these tests.
-
-**Availability, 2026-10-10:** this fork has no custom binary release yet. Its public source is the upstream snapshot [`1cfb9522`](https://github.com/modhollow/KytyPS5/tree/1cfb9522a338661bb72e45af40792688522485ba). Building that source does not reproduce the unreleased experimental integration documented on the [game page](Game-Demons-Souls). The instructions below describe the public source’s supported launch procedure; they do not promise that it reaches character creation or gameplay.
+Install KytyPS5 on Windows and add your own legally obtained Demon’s Souls PS5 game copy. See [Testing and Known Issues](Testing-and-Known-Issues#available-source-and-releases) for the current version and [tested progress](Testing-and-Known-Issues#latest-completed-gameplay-test).
 
 ## 1. Choose an installation method
 
-### Published package, when available
+### Published Windows package
 
-Check [this fork’s Releases](https://github.com/modhollow/KytyPS5/releases) for a verified package for your platform. Read the version’s game-status notes, download the complete archive, compare its SHA-256 with the published checksum, and extract the whole package into a writable folder. Keep the launcher, emulator, libraries and Qt plugins together. Run the extracted `launcher.exe` rather than trying to launch from inside the archive.
-
-For example, in PowerShell, replace the example filename with the downloaded archive:
+1. Open [Demon’s Souls preview 1](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.1) and download **KytyPS5-v0.3.0-demons-souls-preview.1-windows-x64.zip** and **SHA256SUMS**.
+2. Compare the ZIP’s SHA256 with its entry in SHA256SUMS:
 
 ```powershell
-Get-FileHash ".\downloaded-package.zip" -Algorithm SHA256
+Get-FileHash ".\KytyPS5-v0.3.0-demons-souls-preview.1-windows-x64.zip" -Algorithm SHA256
 ```
 
-Until a custom release is published, use the source-build instructions below. There is no custom download filename or installation package to obtain from this fork yet.
+3. Extract the complete ZIP into a short, writable folder. Keep its executables, DLLs, Qt plugins, scripts, profile and license notices together. Launch from the extracted folder.
+4. Install the x64 [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed, including for missing MSVCP140.dll or VCRUNTIME140.dll errors.
+
+The package requires Windows x64, an **x86-64-v3 CPU** with AVX2, FMA and BMI2, and a Vulkan-capable graphics driver. Tested hardware is listed on the [game page](Game-Demons-Souls#preview-1-test--2026-10-11); that hardware record is separate from minimum requirements. No game, system software, keys, saves, extracted shaders or driver caches are included.
 
 ### Build the available Windows source
 
-Install Git, CMake 3.22.1 or newer, Ninja and Python 3. Install Visual Studio 2022 or Build Tools 2022 with **Desktop development with C++** and **C++ Clang tools for Windows**. Install Qt 6 for **MSVC 2022 64-bit**, including Concurrent, Network and Widgets, and put [glslang or glslangValidator](https://github.com/KhronosGroup/glslang/releases) on `PATH`. Use a current graphics driver and a Vulkan 1.3-capable GPU. These general requirements come from the [pinned public README](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/README.md#building); the [tested hardware](Game-Demons-Souls#tested-configuration) is a separate record.
+Install Git, CMake 3.22.1 or newer, Ninja, Python 3, the Vulkan SDK, and Visual Studio 2022 or Build Tools with **Desktop development with C++** and **C++ Clang tools for Windows**. Use **clang-cl**, rather than cl.exe. The Qt launcher requires **Qt 6.10.3, MSVC 2022 64-bit**, with Concurrent, Network, Svg and Widgets. Put glslangValidator on PATH.
 
-Open **Developer PowerShell for VS 2022** with an x64 developer environment. Clone the fork and select the documented source snapshot:
+Open Developer PowerShell for VS 2022 with an x64 environment, then clone the tagged source and initialize dependencies:
 
 ```powershell
 git clone https://github.com/modhollow/KytyPS5.git
 Set-Location .\KytyPS5
-git checkout --detach 1cfb9522a338661bb72e45af40792688522485ba
+git checkout --detach v0.3.0-demons-souls-preview.1
 git submodule update --init --recursive
-```
-
-Enter the path to your Qt MSVC 2022 64-bit installation when prompted. This is the Qt prefix containing its `bin`, `include` and `lib` directories:
-
-```powershell
-$qtPrefix = Read-Host "Qt MSVC 2022 64-bit installation directory"
-cmake -S . -B _Build/windows -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH="$qtPrefix"
-cmake --build _Build/windows --target launcher
+$qtPrefix = Read-Host "Qt 6.10.3 MSVC 2022 64-bit installation directory"
+cmake -S . -B _Build/windows -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH="$qtPrefix" -DKYTY_MARCH=x86-64-v3 -DKYTY_BUILD_ORIGIN=Fork -DKYTY_BUILD_REPOSITORY=modhollow/KytyPS5
+cmake --build _Build/windows --target kyty_emulator launcher kyty_shader_precompile
 cmake --install _Build/windows --prefix _Build/windows/install
 ```
 
-Continue only after each command succeeds. The supported Windows compiler is **clang-cl**; `cl.exe` is rejected. Dependency initialization and configuration require network access. The installed application and runtime dependencies are placed in `_Build/windows/install`.
-
-Linux and macOS build instructions are in the same [public README](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/README.md#building-on-linux). For macOS, see its [macOS section](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/README.md#building-on-macos), including Rosetta 2 and MoltenVK. Demon’s Souls results on those platforms remain unverified here.
+Continue only when each command succeeds. Configuration downloads dependency inputs. The installed Qt application and runtime libraries are under `_Build/windows/install`; the separately built preparation tool is under `_Build/windows`. Source build scripts and their defaults are documented in the [tagged README](https://github.com/modhollow/KytyPS5/blob/635289e89b89bb689ecc48779c139b3f4d97748e/README.md). The release’s corresponding-source archive supplies the complete implementation, pinned dependency sources and notices for redistribution.
 
 ## 2. Prepare your game directory
 
-Start from an existing legally obtained game dump. KytyPS5 and this wiki do not supply the game, a game installer, keys or system software. Keep the complete game tree together and store it outside the source checkout and application installation.
-
-The game directory supplied to the emulator must directly contain `eboot.bin`, alongside the dump’s remaining original files and directories. For example:
+Keep the complete original game tree outside the source and application folders. The directory selected as the game must directly contain `eboot.bin` and `sce_sys`, alongside all other original files:
 
 ```text
 DemonsSouls/
     eboot.bin
+    sce_sys/
     ... remaining original game files and directories ...
 ```
 
-Choose `DemonsSouls` as the game path, rather than its parent or a directory containing only a copied executable. The documented inputs are a game directory, an ELF file or a ZArchive `.zar` dump. A `.zar` game archive must contain `eboot.bin` at its archive root; it is mounted read-only and does not need to be extracted. An ordinary ZIP download of the emulator is different from a `.zar` game dump.
+A supported ZArchive `.zar` dump can also be selected; its archive root must contain `eboot.bin`. It is distinct from the ZIP containing the emulator. Preserve original saves and caches when trying a new version. The recorded test uses PPSA01341 version 01.007.000; see [platform and game coverage](Testing-and-Known-Issues#known-limitations) before assuming another version works.
 
 ## 3. Boot through the launcher
 
-1. For a source build, from the checkout run ` .\_Build\windows\install\launcher.exe `; for a published package, open its extracted `launcher.exe`.
-2. Add the folder containing your game dumps in the launcher’s global settings. It scans recursively for game directories and supported `.zar` dumps.
-3. Select Demon’s Souls in the detected game list. Confirm the title, serial and version against your copy.
-4. Choose your game settings and output dimensions. **Early testing now uses 1280×720**. Earlier opening/play runs used 1280×720; later Nexus-fog and Outpost replays used 1920×1080. Output/window dimensions do not establish the game’s internal rendering resolution or guarantee a lower guest rendering workload.
-5. Start the selected game using the launcher’s run control. Record the application version and furthest visible progress if it fails or stalls.
+For the supplied preview package, double-click **launcher.cmd**. It opens **launcher.ps1** using the factory **launcher-settings.json**. Select the game directory, resolution and language, then click **Play**. Play invokes **run-windows.ps1** with the editable **launch.json** profile.
 
-The [launcher source](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/launcher/src/mainDialog.cpp) forwards the selected game path and screen dimensions to the emulator. Keep your original saves backed up before experimenting with another build or an area-testing copy.
+| Setting | Preview starting value |
+| --- | --- |
+| Requested game window | 1280×720, bordered |
+| Shader preparation | On-demand recording |
+| Ahead-of-time prefetch | Disabled |
+| Preparation workers | 4 |
+| Controller vibration intensity | 100 |
+| Game culling setting | `doIndexBufferCulling=false` |
+| Game fog | `fog_enable=false` |
+
+Choose resolution before launching. The game window’s tested display behavior is recorded under [Known Issues](Testing-and-Known-Issues#known-limitations). Fog changes the image; edit its KYTY_GAME_CONVARS entry in launch.json if desired. No performance benefit from these overrides is established.
+
+The **Precompile shaders** button starts optional offline preparation through precompile-windows.ps1. On first use, Play may still list shaders, create seed metadata and prepare static inputs. On-demand mode skips full offline pipeline preparation; it does not remove every first-use step. Complete first-use duration has not been measured for this package. Follow the [preparation explanation](#understanding-shader-preparation) and the [tested limitations](Testing-and-Known-Issues).
+
+The separate **Qt launcher.exe** scans game folders in its global settings. Add the folder containing your dump, select the detected game, set the game options and launch. For a source build, open `_Build/windows/install/launcher.exe`. Qt settings and direct-emulator settings are separate from the PowerShell launch profile.
 
 ## 4. Boot from PowerShell
 
-From the source checkout, enter the path to the complete game directory or supported `.zar` dump:
+Open PowerShell in the extracted package folder:
 
 ```powershell
 $gamePath = Read-Host "Demon's Souls game directory or .zar path"
-.\_Build\windows\install\kyty_emulator.exe --game "$gamePath" --screen-width 1280 --screen-height 720
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run-windows.ps1 -Game "$gamePath" -Width 1280 -Height 720 -Set 'KYTY_SHADER_WARMUP=record,KYTY_SHADER_PREFETCH=0' -Follow
 ```
 
-For an extracted release package, open PowerShell in that package’s folder and use:
+This uses the supplied launch.json profile. In a source checkout, run-windows.ps1 instead finds the source build and its separate run-windows.json defaults. A direct emulator command bypasses the script’s preparation and dialogs:
 
 ```powershell
 $gamePath = Read-Host "Demon's Souls game directory or .zar path"
 .\kyty_emulator.exe --game "$gamePath" --screen-width 1280 --screen-height 720
-```
-
-To inspect the options supported by your particular binary:
-
-```powershell
 .\kyty_emulator.exe --help
 ```
 
-For a source build, use the executable under `_Build/windows/install` for that help command. The [pinned command-line parser](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/main.cpp) defines `--game`, `--screen-width` and `--screen-height`; the public source’s default window dimensions are 1280×720. Use the actual binary’s help when testing a different version.
+For a source build, use `_Build/windows/install/kyty_emulator.exe`. Inspect the help for your actual version; the [tagged parser](https://github.com/modhollow/KytyPS5/blob/635289e89b89bb689ecc48779c139b3f4d97748e/src/main.cpp) defines the supported options.
 
 ## 5. Diagnose a failed first launch
 
 | Symptom | Check |
 | --- | --- |
-| Game is absent from the launcher | Rescan the selected parent folder; check that the game directory or archive root directly contains `eboot.bin` |
-| Missing DLL or Qt platform plugin | Extract the complete package, or run the CMake install step and launch from its installed directory |
-| Qt or compiler configure error | Check the x64 developer environment, `clang-cl`, Qt MSVC 2022 64-bit prefix and required Qt modules |
-| Invalid or missing game path | Enter an existing full game-directory or `.zar` path; retain quotes around paths containing spaces |
-| Graphics initialization fails | Check the GPU’s Vulkan support and installed driver; include both in a report |
-| Long stalls during shader compilation | Consult the [cache observations](Game-Demons-Souls#shader-preparation-and-cache-observations); full preloading and a measured warm-cache improvement remain unverified |
-| Black screen after cutscenes | This is an unresolved result in the recorded experiment; the guide does not contain a verified workaround |
+| Missing DLL or Qt platform plugin | Extract the complete ZIP; install x64 MSVC v14; keep Qt plugins with launcher.exe |
+| Game absent from Qt launcher | Rescan the chosen parent folder; the game or archive root must contain eboot.bin |
+| Invalid game path | Enter the existing game directory or .zar file; quote paths containing spaces |
+| Build/configure error | Check the x64 developer environment, clang-cl, Vulkan SDK/glslangValidator and Qt prefix/modules |
+| Graphics initialization failure | Check Vulkan support and driver; include hardware and driver in a report |
+| Long first-use or loading pauses | Distinguish script input preparation from GPU pipeline compilation; see [Known Issues](Testing-and-Known-Issues#known-limitations) |
+| Black screen or incorrect rendering | Record location, actions and diagnostic messages; no universal workaround is established |
 
-Record your build/version, game serial/version, hardware, settings and reproduction steps in [GitHub Issues](https://github.com/modhollow/KytyPS5/issues). Follow the [reporting guide](Testing-and-Known-Issues#reporting-a-problem), and review diagnostic excerpts for personal paths or credentials before attaching them.
+Use [the issue chooser](https://github.com/modhollow/KytyPS5/issues/new/choose) and the [report template](Testing-and-Known-Issues#copyable-report-template), with personal information removed. Do not attach game, shader, save or cache payloads.
 
 ## Updating later
 
-Close the emulator before updating. Back up settings and saves, keep the old complete package for comparisons, and replace the complete application package together. Read the new version's release notes and checksums. Source and fork builds do not automatically replace themselves with official upstream releases. Follow this fork's release instructions when a verified custom package becomes available.
+Close the emulator, back up settings and saves, preserve the old complete package, and extract each update into a separate short writable folder. Read its version notes and verify its checksums. Replace the complete application rather than mixing executables and libraries from different releases.
 
 ### Cache compatibility between versions
 
-The [documented public source snapshot](https://github.com/modhollow/KytyPS5/blob/1cfb9522a338661bb72e45af40792688522485ba/src/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp#L74) includes the source revision and GPU/driver identity in its driver-cache signature. Moving to another revision can invalidate that data. Keeping or copying a cache folder does not guarantee that a new build will reuse it, and there is no verified fixed preparation time for every update.
+The [pipeline cache implementation](https://github.com/modhollow/KytyPS5/blob/635289e89b89bb689ecc48779c139b3f4d97748e/src/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp) identifies source/producer, device and driver state. Reuse depends on the actual cache type and identity checks. Do not rename or alter metadata to make another build accept it. Loaded bytes and entry counts do not prove successful reuse during a scene.
 
-Driver pipeline caches, recorded shader inputs and compiled shader output have different compatibility requirements. Some experimental builds provide additional preparation tools; their options and reuse behavior must not be assumed for the current public source or another binary. Use only preparation commands documented for the executable you actually have. Full preparation of known inputs would still not cover every specialization first encountered during play. Compatible-update persistence and complete offline preparation remain unverified in a published custom build here.
-
-On Windows, prefer a short, writable installation and working directory. Deeply nested folders can prevent some builds from saving cache files. Use a short stable cache location only when your build documents that option, and preserve the previous files when preparing a fresh location. Windows long-path support also depends on the application's file handling; enabling a system setting alone does not make every application support long paths. See [Microsoft's path-length documentation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
-
-If graphics problems appear after copied caches are loaded, preserve the originals. Where the build supports an isolated cache location, compare the same scene, save and settings with an empty cache and record both results. Record the old and new build versions, executable checksums, game serial/version, GPU/driver, copied folder names and relevant cache-loading messages. A copied-cache report alone does not establish that the cache caused the fault. Do not attach game, shader or driver-cache payloads. See [reporting a problem](Testing-and-Known-Issues#reporting-a-problem).
-
-The [game's cache observations](Game-Demons-Souls#shader-preparation-and-cache-observations) distinguish completed encounter-cache results from the newer, incomplete experimental preparation attempt. No full-preparation, fullscreen-performance or warm-restart improvement is established for that newer executable.
-
-The [later experimental attempt](Game-Demons-Souls#later-experimental-preparation-stopped--2026-10-10) was stopped before full preparation finished. Both local on-demand attempts ended normally. The later replay reached Nexus, confirmed by the tester, in a maximized window with borders and preserved partial data, but remained laggy after warming. Actual client/render dimensions and any performance or warm-restart improvement remain unverified. Further live testing awaits implemented and verified improvements. These observations are not a new public-source feature; follow the options documented for your actual build.
+The Windows scripts support an isolated CacheRoot; keep paths short and writable, preserve originals, and use the options documented for the executable you have. A short-folder recovery in an older experiment is not a permanent long-path fix. Full prepared coverage, compatible-update reuse and warm-restart benefits need measurements for the actual version. See [cache reporting](Testing-and-Known-Issues#understanding-cache-reuse-reports).
 
 ## Understanding shader preparation
+
 
 ### Comparing preparation times
 

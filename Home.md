@@ -8,7 +8,7 @@ KytyPS5 is a PS5 emulator. This fork focuses on Demon’s Souls, with Windows bu
 
 ## Build and boot
 
-1. **Build the Windows emulator:** follow the [toolchain, build and install commands](Installation-and-Boot#build-the-available-windows-source).
+1. **Install the Windows emulator:** follow the [package installation steps](Installation-and-Boot#published-windows-package), or [build from source](Installation-and-Boot#build-the-available-windows-source).
 2. **Add your game copy:** use the [Demon’s Souls game-directory layout](Installation-and-Boot#2-prepare-your-game-directory).
 3. **Launch the game:** follow the [launcher steps](Installation-and-Boot#3-boot-through-the-launcher) or the [PowerShell launch command](Installation-and-Boot#4-boot-from-powershell).
 
