@@ -166,3 +166,14 @@ caches; record the build, worker settings and shard logs for a comparison. See
 An unreleased development correction retains the bounded worker budget while
 making EcoQoS an explicit `-EcoQoS` option; `-FullSpeed` overrides it. Those new
 defaults and retry changes are not included in the published previews.
+
+
+### Preparation experiment coverage
+
+The [local binary-capture ordering experiment](Testing-and-Known-Issues#binary-preparation-ordering-experiment--2026-10-12)
+measured one preparation subset and its retries, with equal retained pipeline
+coverage verified by native merge and replay. It does not establish a complete
+precompile duration, cross-build upgrade safety or gameplay performance, and
+the experimental ordering is not included in published previews. Use the
+script and power options documented for your actual version, and preserve
+original caches and saves when comparing preparation results.

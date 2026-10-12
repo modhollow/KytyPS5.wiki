@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Documented a local binary preparation ordering experiment. | One matched subset and its retries retained equal pipelines and reduced repeated compute work; lighter-workload and timing limits, native merge/replay checks and unchanged public source/previews are recorded. No full-batch or gameplay speed claim. |
 | 2026-10-12 | Clarified Windows preparation power options and retry counters. | Documented a reported script regression, existing FullSpeed option and unreleased power-default/retry correction; bounded native checks did not reproduce the reported slowdown or establish full preparation speed. Published source and previews are unchanged. |
 | 2026-10-12 | Recorded a format-query loading experiment that was not retained. | Matched Nexus observations showed no clear loading or hitch improvement; scheduling changes were discarded. Existing compatibility status, public source, previews and releases are unchanged. |
 | 2026-10-12 | Clarified the PowerShell 7 script-launcher failure and tested development correction. | Published-preview Explorer guidance is retained; isolated Play/precompile and caller-environment tests establish the unreleased correction without a gameplay claim or new source/binary release. |

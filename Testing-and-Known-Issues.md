@@ -278,3 +278,36 @@ For published versions, see [the existing Windows power option](Installation-and
 The correction remains unreleased. Include the actual build, CPU/GPU/driver,
 worker settings and preceding shard messages in a report; preserve original
 data and omit game, shader, save and cache payloads from attachments.
+
+
+## Binary preparation ordering experiment — 2026-10-12
+
+An unreleased local experiment finishes compute pipeline capture before starting
+graphics recipe capture. In the earlier combined queue, faster graphics work
+could reach the driver's compression dictionary while expensive compute work
+was still running, leaving those compute binaries to be compiled again during
+smaller retries. The experimental ordering retains both retry halves, original
+work membership and overflow/error reporting.
+
+One matched Demon’s Souls preparation subset and all its required retries
+retained the same 1,041 unique pipelines on both versions. Reported native
+pipeline phases summed to about 21 minutes 25 seconds for the original ordering
+and 8 minutes 48 seconds for the experiment. The first large work item still
+took about seven minutes on either version. A lighter subset did not improve:
+pipeline work took about 30.5 seconds originally and 31.5 seconds experimentally.
+The observed benefit is avoiding repeated costly compute work during retry
+splitting; a general first-shard speedup is not established.
+
+These component timings exclude process setup, shader-input preparation, merging
+and recovery; they are not complete preparation wall times. One baseline
+exit-status receipt was unavailable. Its saved output was independently checked
+by native binary merging, then replayed successfully. Both merged subset stores
+replayed in about six seconds with no new captured pipelines or omitted work.
+This checks reuse of the tested inputs and device/driver, not complete-package
+upgrades or unseen runtime states.
+
+The comparison used Ryzen 7 7800X3D, RTX 5080, NVIDIA 591.86, one process and
+three threads, with no EcoQoS request and fresh application caches. Global driver-cache
+isolation was unverified. No full-batch timing, gameplay frame-rate improvement
+or resolution of the external three-hour report is claimed. Published source,
+previews and releases are unchanged. See [preparation coverage and timing](Installation-and-Boot#preparation-experiment-coverage).
