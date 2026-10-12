@@ -103,6 +103,12 @@ Preview 2's Qt launcher can remove settings it does not recognize when saving a 
 
 A preservation correction has passed isolated Windows launcher tests. The tests cover unknown global and game values, known-value updates, reordered and removed game entries, new entries, empty configurations, and migration from an older relative game path to an absolute path. The correction is not included in the published previews or currently published source. The backup guidance above still applies to those versions. No gameplay or performance improvement is claimed from these configuration tests.
 
+### Qt launch profile compatibility
+
+The published Qt launcher does not apply the `launch.json` environment defaults used by the script launcher. This can make two launch routes behave differently even when their visible game settings match. For the published previews, use the supplied script launcher from Explorer when you need its packaged defaults; the PowerShell 7 limitation above still applies.
+
+A development correction has passed isolated Windows tests using a real child process. It reads `launch.json` beside the selected emulator, accepts string-valued environment defaults, and keeps explicit inherited environment values. `KYTY_LAUNCH_PROFILE=0` disables the profile in that corrected build. A missing profile preserves the existing launch behavior; an unreadable or malformed profile reports an error and allows another launch attempt. The profile's `command` metadata is not executed. These tests establish launcher behavior, not game compatibility or performance. The correction is not included in the published previews or currently published source.
+
 The table below describes the published preview 1; the separate local candidate is scoped above.
 
 | Area | Verified result | Remaining limits |
