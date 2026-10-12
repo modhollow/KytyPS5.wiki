@@ -311,3 +311,36 @@ three threads, with no EcoQoS request and fresh application caches. Global drive
 isolation was unverified. No full-batch timing, gameplay frame-rate improvement
 or resolution of the external three-hour report is claimed. Published source,
 previews and releases are unchanged. See [preparation coverage and timing](Installation-and-Boot#preparation-experiment-coverage).
+
+## Vulkan pipeline creation feedback
+
+An unreleased local diagnostic addition extends the existing optional pipeline
+attempt trace with Vulkan's own creation feedback. Synthetic compute and graphics
+checks on RTX 5080 with NVIDIA 591.86 produced identical outputs with tracing
+disabled, enabled, repeated, and with an existing feedback request. Four requests
+returned valid application-cache-hit feedback; Vulkan validation reported no
+errors. This checks diagnostic correctness, not game loading speed or frame rate.
+Published source, previews and releases are unchanged.
+
+For a local build containing this addition, enable the existing
+`KYTY_PIPELINE_ATTEMPT_TRACE=1` diagnostic before starting the launcher. The added
+`PIPEATTEMPT` fields distinguish:
+
+- `feedback-requested`: whether this diagnostic added a feedback request.
+- `feedback-valid`: whether a successful create returned usable feedback.
+- `driver-duration-ns`: the driver-reported creation duration; interpret it only
+  when feedback is valid. A valid zero duration is possible.
+- `app-cache-hit` and `app-cache-hit-known`: the reported application-cache-hit
+  bit and whether usable feedback exists.
+
+A valid hit bit reports help from the application-provided pipeline cache. A
+cleared bit does not prove a cold compile: the driver may use its internal cache
+or omit the application-hit indication. Failed creates, compile-required results,
+unusable feedback and a caller's existing feedback request remain unavailable in
+this diagnostic. Unavailable zeros must not be counted as measured durations or
+cache misses. Existing wall and thread-CPU timings remain separate measurements.
+
+The diagnostic is off by default and preserves pipeline flags, cache policy and
+caller-owned request chains. It uses the core Vulkan 1.3 feedback API. See the
+[Vulkan feedback contract](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreationFeedbackCreateInfo.html)
+and [cache-hit flag meaning](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreationFeedbackFlagBits.html).
