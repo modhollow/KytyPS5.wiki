@@ -242,3 +242,39 @@ global driver-cache isolation was unverified. Capture intervals, an idle gap in
 one control and an initial foreground interruption in the final repeat limit
 the evidence. This is a bounded Nexus result, not a second-area, full-playability
 or steady-FPS result. Published source, previews and releases are unchanged.
+
+
+## Windows shader preparation report
+
+A tester reported more than three hours of Windows preparation with zero
+completed shards and a growing queue of split retries. They said reverting the
+PowerShell script to Chen's version worked. The reported script enabled EcoQoS
+by default; the revert also changes automatic worker budgeting. The exact
+hardware, revisions and complete shard logs were unavailable, so the cause
+remains unconfirmed.
+
+The script's completed count refers to fully completed shards, not saved
+pipelines. A partial shard can retain useful output and request two smaller
+retries. Increasing waiting and split counts therefore show retry expansion,
+rather than proving that the same workers never return. Individual shard logs
+report captured, left-out and shared pipeline counts.
+
+An unreleased correction makes EcoQoS optional and schedules smaller retries
+before untouched roots. Both halves remain scheduled; partial output is not
+treated as completion, and terminal and fatal errors still end the run.
+Focused scheduling and power-policy regressions passed. Native input preparation
+completed normally with the bounded CPU budget in both power modes; Windows
+reported the requested default-off and optional-on settings. This check created
+no pipelines and does not establish complete offline preparation or gameplay.
+
+Two bounded pipeline samples on Ryzen 7 7800X3D, RTX 5080 and NVIDIA 591.86 each
+saved 393 pipelines and left six out before retrying. First-root pipeline work
+was about 502 seconds without EcoQoS and 494 seconds with it. Both samples were
+stopped at a 15-minute deadline while a retry remained active. No slowdown was
+reproduced in the bounded comparison. Global driver-cache isolation was
+unverified; no full-run speed benefit or tester-specific resolution is claimed.
+
+For published versions, see [the existing Windows power option](Installation-and-Boot#windows-precompile-power-options).
+The correction remains unreleased. Include the actual build, CPU/GPU/driver,
+worker settings and preceding shard messages in a report; preserve original
+data and omit game, shader, save and cache payloads from attachments.

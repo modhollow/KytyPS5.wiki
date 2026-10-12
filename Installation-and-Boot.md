@@ -138,3 +138,31 @@ Preparing shader inputs does not finish every GPU-specific pipeline. As a genera
 Full preparation moves known work before gameplay. Preparing only a recorded scene or some inputs can shorten the initial wait while leaving compilation for later encounters. Background work also consumes resources: [Epic's pipeline precaching documentation](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine) distinguishes complete pipeline readiness from shader-only readiness and tracks work that finishes too late. These are explanatory examples, not additional features established in this fork.
 
 For a useful timing report, record the exact release, game version, GPU/driver, preparation scope, worker settings, cache reuse and completed wall time. Preserve compatible caches according to that build's documented identity checks. New states can still require compilation; no fixed duration, complete unseen-state coverage or gameplay frame rate is established here.
+
+
+## Windows precompile power options
+
+Preview 2's Windows preparation script uses a reduced worker budget and enables
+EcoQoS by default. Windows can use EcoQoS to favor lower CPU frequencies or more
+efficient cores; Microsoft recommends it for work whose performance is not
+critical. See [Windows power policy](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessinformation).
+
+The existing `-FullSpeed` option uses all allowed CPUs and skips the script's
+EcoQoS request. This also changes automatic worker counts, so it is not an
+isolated power-policy comparison and does not guarantee a shorter preparation
+time. It can increase CPU load and power use.
+
+From a fresh Windows PowerShell window in the complete extracted package folder:
+
+```powershell
+$gamePath = Read-Host "Game folder or .zar file"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\precompile-windows.ps1 -Game "$gamePath" -FullSpeed
+```
+
+Use the power options supported by your version. Preserve original saves and
+caches; record the build, worker settings and shard logs for a comparison. See
+[the preparation report and retry counters](Testing-and-Known-Issues#windows-shader-preparation-report).
+
+An unreleased development correction retains the bounded worker budget while
+making EcoQoS an explicit `-EcoQoS` option; `-FullSpeed` overrides it. Those new
+defaults and retry changes are not included in the published previews.

@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Clarified Windows preparation power options and retry counters. | Documented a reported script regression, existing FullSpeed option and unreleased power-default/retry correction; bounded native checks did not reproduce the reported slowdown or establish full preparation speed. Published source and previews are unchanged. |
 | 2026-10-12 | Recorded a format-query loading experiment that was not retained. | Matched Nexus observations showed no clear loading or hitch improvement; scheduling changes were discarded. Existing compatibility status, public source, previews and releases are unchanged. |
 | 2026-10-12 | Clarified the PowerShell 7 script-launcher failure and tested development correction. | Published-preview Explorer guidance is retained; isolated Play/precompile and caller-environment tests establish the unreleased correction without a gameplay claim or new source/binary release. |
 | 2026-10-12 | Documented parallel-loading development comparisons and two-scene gameplay checks. | Unreleased 720p results, normal shutdown, cache/capture limitations and remaining first-use pauses are distinguished from the published previews; no new source or binary release. |
