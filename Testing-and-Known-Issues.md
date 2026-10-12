@@ -432,3 +432,26 @@ controlled. This bounded result does not establish universal speedup, full-batch
 duration, lower CPU or energy cost, gameplay performance or resolution of the
 external three-hour report. Published source, previews and releases are
 unchanged. See [parallel compute work](Installation-and-Boot#parallel-compute-work).
+
+
+## Prepared-input regeneration and binary reuse — 2026-10-12
+
+A further unreleased local check distinguished prepared shader inputs from
+compatible saved pipeline binaries. The earlier build recognized its generated
+inputs as current. A scheduling change made those inputs stale for the new
+build while the same binary cache remained current. Actual regeneration then
+produced current inputs with the new producer identity. The generated input
+bodies matched byte for byte; the producer header changed as intended.
+
+Both full input-generation passes admitted 28,742 input records and 78,412
+pipeline recipes. Existing grouped resource-validation rejection diagnostics were
+unchanged, so this does not establish support for every shader. Replay of the
+selected subset, with empty initial claims, recreated the same 1,041 unique
+pipeline keys from saved binaries with no new capture or omitted work. The
+compatible original binary-store bytes were unchanged across the transition.
+
+This checks native input readiness, regeneration and selected binary reuse on
+Ryzen 7 7800X3D, RTX 5080 and NVIDIA 591.86. Emulator input prefetch, gameplay,
+complete-batch duration and a speed improvement were not tested by this check.
+Published source, previews and releases are unchanged. See
+[prepared inputs and saved pipelines](Installation-and-Boot#prepared-inputs-and-saved-pipelines).

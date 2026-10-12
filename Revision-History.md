@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Documented a local prepared-input regeneration and binary-reuse check. | Genuine regeneration changed producer identity while preserving identical input bodies and compatible binary-store bytes. Selected replay reused all retained pipelines; support and measurement limits are recorded. Published source/previews are unchanged. |
 | 2026-10-12 | Documented a local larger-compute-module scheduling experiment. | A three-worker subset and its retries retained equal native-validated pipelines with about 5.6% lower summed monitored intervals. An opposite-order root repeat, neutral lighter control and measurement limits are recorded; published source/previews are unchanged. |
 | 2026-10-12 | Recorded planned shader-compile stutter research. | Three directions were scoped: replaying recorded pipelines at startup, setting more render state per draw to need fewer pipeline variants, and Vulkan graphics pipeline libraries. No source, build, release or measured result yet. |
 | 2026-10-12 | Documented a local parallel compute variants experiment. | One three-worker preparation subset and its retries retained equal native-validated pipelines with lower summed run time. Empty-claims replay, lighter-workload and timing limits are recorded; published source/previews are unchanged. |

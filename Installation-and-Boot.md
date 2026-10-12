@@ -207,3 +207,15 @@ with equal native-validated retained coverage. It kept the worker budget and
 single-worker order and required no new setting. The lighter control was
 unchanged; complete-batch timing and gameplay performance remain unverified.
 This local scheduling experiment is not included in published previews.
+
+
+### Prepared inputs and saved pipelines
+
+Prepared shader inputs and saved pipeline binaries have separate compatibility
+checks. The [local regeneration and reuse check](Testing-and-Known-Issues#prepared-input-regeneration-and-binary-reuse--2026-10-12)
+verified that a producer change required genuine input regeneration while
+compatible same-device binaries remained reusable. Use the preparation steps
+for the build you run and regenerate stale inputs; changing a cache header
+does not validate its contents. The local result does not establish that caches
+are portable between different GPUs, drivers or compiler outputs, and is not
+included in published previews.
