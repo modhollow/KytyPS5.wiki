@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Documented a local larger-compute-module scheduling experiment. | A three-worker subset and its retries retained equal native-validated pipelines with about 5.6% lower summed monitored intervals. An opposite-order root repeat, neutral lighter control and measurement limits are recorded; published source/previews are unchanged. |
 | 2026-10-12 | Documented a local parallel compute variants experiment. | One three-worker preparation subset and its retries retained equal native-validated pipelines with lower summed run time. Empty-claims replay, lighter-workload and timing limits are recorded; published source/previews are unchanged. |
 | 2026-10-12 | Documented prepared-input identity across checkout formats. | An unreleased correction preserves canonical identity for equivalent LF/CRLF sources; old divergent inputs require regeneration. Compatibility limits and unchanged published source/previews are recorded. |
 | 2026-10-12 | Documented a local Vulkan cache-feedback diagnostic. | Synthetic compute/graphics output and validation checks passed; reported application-cache hits are distinguished from unavailable feedback and inferred cold compilation. Public source, previews and releases are unchanged. |

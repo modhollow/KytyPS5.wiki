@@ -199,3 +199,11 @@ coverage. It does not establish complete-batch duration, single-worker speedup,
 warm-replay improvement or gameplay performance, and is not included in
 published previews. Keep existing worker-budget limits and use the instructions
 for the version you actually run.
+
+
+The [larger compute modules first experiment](Testing-and-Known-Issues#larger-compute-modules-first-experiment--2026-10-12)
+also reduced measured time for one three-worker subset and its required retries,
+with equal native-validated retained coverage. It kept the worker budget and
+single-worker order and required no new setting. The lighter control was
+unchanged; complete-batch timing and gameplay performance remain unverified.
+This local scheduling experiment is not included in published previews.

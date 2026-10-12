@@ -399,3 +399,36 @@ NVIDIA 591.86, with no EcoQoS request. Global driver-cache isolation was unverif
 No universal speedup, full-batch timing, gameplay improvement or resolution of
 the external three-hour report is claimed. Published source, previews and
 releases are unchanged. See [parallel compute work](Installation-and-Boot#parallel-compute-work).
+
+
+## Larger compute modules first experiment — 2026-10-12
+
+An additional unreleased local experiment offers larger selected compute
+modules to the existing parallel worker pool first. Module word count is an
+inexpensive estimate of work, not a guarantee of driver compilation time. Equal
+sizes keep their prior order; selected pipelines, worker limits and single-
+worker ordering are preserved. No new user setting is required.
+
+One matched Demon’s Souls subset and all its required smaller retries retained
+the same 1,041 unique pipelines. With one process and three workers, the sum of
+monitored run intervals fell from 388.74 to 366.99 seconds, about 5.6%. These
+intervals include process startup, monitoring and final verification checks, but
+exclude fixture copying, queue wait, analysis, merging and replay validation.
+They are not complete precompile-batch wall times. The sum of reported native
+compute and graphics phases fell from 369.500 to 346.932 seconds.
+
+The first subset improved from 287.40 to 264.39 seconds. A fresh root-only repeat
+in the opposite comparison order improved from 288.03 to 256.38 seconds with
+the same 192 retained keys. That repeat was not another complete shard family.
+A lighter control retained the same 269 keys and took 26.04 and 26.03 seconds,
+effectively unchanged. Independent native merging and replay with empty initial
+claims verified all 1,041 pipelines on each version, with no new captured or
+omitted pipelines. Warm-replay improvement is not established.
+
+Tests used Ryzen 7 7800X3D, RTX 5080 and NVIDIA 591.86 with no EcoQoS request.
+Fresh roots and the lighter control began with empty application caches;
+retries preserved their own earlier captures. Global driver caches were not
+controlled. This bounded result does not establish universal speedup, full-batch
+duration, lower CPU or energy cost, gameplay performance or resolution of the
+external three-hour report. Published source, previews and releases are
+unchanged. See [parallel compute work](Installation-and-Boot#parallel-compute-work).
