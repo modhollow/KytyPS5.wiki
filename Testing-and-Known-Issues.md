@@ -97,6 +97,12 @@ The useful GPU prototype compared synthetic CPU/GPU results and included upload,
 | Precompile | Defaults to the physical cores less one at reduced power; on the test PC, peak CPU power fell from 71 W to 50 W for the same work | A full precompile takes roughly twice as long (estimate); `-FullSpeed` restores the old behaviour |
 | Build/package checks | Windows: 19 tests, installation, isolated loader start; Linux (no Qt): 19 tests | Hosted macOS build still fails; no macOS or Linux package |
 
+### Launcher settings compatibility
+
+Preview 2's Qt launcher can remove settings it does not recognize when saving a configuration created by another launcher version. Back up the settings file shown in the launcher before switching builds. This affects both global settings and settings for individual games. Restoring a whole older file can also restore validation, shader-dump or RenderDoc settings; compare individual values before restoring them.
+
+A preservation correction has passed isolated Windows launcher tests. The tests cover unknown global and game values, known-value updates, reordered and removed game entries, new entries, empty configurations, and migration from an older relative game path to an absolute path. The correction is not included in the published previews or currently published source. The backup guidance above still applies to those versions. No gameplay or performance improvement is claimed from these configuration tests.
+
 The table below describes the published preview 1; the separate local candidate is scoped above.
 
 | Area | Verified result | Remaining limits |
