@@ -344,3 +344,25 @@ The diagnostic is off by default and preserves pipeline flags, cache policy and
 caller-owned request chains. It uses the core Vulkan 1.3 feedback API. See the
 [Vulkan feedback contract](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreationFeedbackCreateInfo.html)
 and [cache-hit flag meaning](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreationFeedbackFlagBits.html).
+
+
+## Prepared-input identity across checkout formats — 2026-10-12
+
+An unreleased correction makes equivalent LF and CRLF source checkouts produce
+the same prepared-input producer identity. Previously, Git's checkout line
+endings could change that identity even when the committed sources were identical,
+causing compatible prepared inputs to be rejected. The correction normalizes
+CRLF before hashing and preserves the existing LF identity. It also covers
+existing CRLF checkouts without rewriting their source files.
+
+Real Git checkout tests reproduce the original mismatch and pass with the
+correction. A source-content edit still changes the identity; unrelated files
+do not. The native utility also retains the canonical identity. Previously
+created inputs with a divergent CRLF identity should be regenerated for the
+corrected build, rather than relabeled. Other compatibility and integrity
+checks still apply.
+
+This prevents unnecessary regeneration caused by checkout formatting. It is
+not a measured compilation or gameplay speedup, and does not establish reuse
+across actual source, device or driver changes. Published source, previews and
+releases are unchanged. See [prepared-input compatibility](Installation-and-Boot#prepared-input-compatibility).

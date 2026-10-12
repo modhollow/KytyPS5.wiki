@@ -177,3 +177,14 @@ precompile duration, cross-build upgrade safety or gameplay performance, and
 the experimental ordering is not included in published previews. Use the
 script and power options documented for your actual version, and preserve
 original caches and saves when comparing preparation results.
+
+
+### Prepared-input compatibility
+
+Prepared inputs are tied to their producer and other compatibility checks.
+The [unreleased checkout-format correction](Testing-and-Known-Issues#prepared-input-identity-across-checkout-formats--2026-10-12)
+preserves the established LF producer while making equivalent CRLF checkouts
+match it. Old inputs made with a divergent CRLF producer need regeneration for
+the corrected build. Keep the original data when comparing builds, and use
+the preparation instructions for your actual version. A matching producer
+alone does not prove compatibility with changed sources, devices or drivers.
