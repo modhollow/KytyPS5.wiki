@@ -214,3 +214,34 @@ Stable sustained gameplay, confirmed Nexus traversal, other areas, campaign prog
 DLSS reconstruction and frame generation are being investigated separately. The earlier Outpost executable had no enabled Streamline backend, and no DLSS performance benefit has been verified. No reconstruction or frame-generation result is claimed for the latest controller-feedback candidate. Generated display frames must not be presented as guest gameplay/simulation FPS. The completed test with `fog_enable=false` does not establish that the setting took effect or improved performance.
 
 See [testing and known issues](Testing-and-Known-Issues) for current limitations and [sources and credits](Sources-and-Credits) for the code and tooling used. The dated experimental results retain their historical status; the preview record above identifies the tested release separately. Consult [GitHub Releases](https://github.com/modhollow/KytyPS5/releases) for versioned packages.
+
+## Additional loading experiment — 2026-10-12
+
+An unreleased development experiment examined whether physical-device format
+capability queries could return directly while earlier CPU recording continued.
+Four Nexus runs used the same executable, copied starting save, settings and
+empty emulator caches on Windows 11, Ryzen 7 7800X3D, RTX 5080 and NVIDIA 591.86
+at 1280×720 windowed/Mailbox. The fully drawn world, player and HUD appeared in
+overlapping intervals: about 74–87 seconds after confirming Offline with the
+original scheduling, and about 74–92 seconds with the experimental scheduling.
+Ten-second captures limit those intervals; global driver-cache isolation was
+not established.
+
+The named format-query waits disappeared, but waits at queue capacity and pipeline
+creation increased. Thresholded diagnostic totals overlap and omit faster frames;
+they are not elapsed savings or average FPS. No clear loading or hitch improvement
+was demonstrated, so the experimental bypass was not retained.
+
+All four runs reached the Nexus, responded to bounded movement and closed
+normally. One enabled run additionally showed camera response and movement down
+the steps. A healing input was delivered, but consumption was not confirmed before
+shutdown. The first control later spent hours idle while observation was inactive;
+that idle duration is excluded from performance and gameplay claims. The final
+enabled repeat briefly lacked foreground before the title prompt, which limits
+its startup comparison. No second-area, combat, full-campaign or steady-FPS result
+is implied by this experiment.
+
+Settings and source saves were preserved; no existing cache was cleared or
+retagged. Normal global driver-cache writes were not excluded. This result does
+not change the available public source, previews or releases. See
+[loading comparison limits](Testing-and-Known-Issues#format-query-loading-experiment--2026-10-12).

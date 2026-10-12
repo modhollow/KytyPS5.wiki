@@ -221,3 +221,24 @@ Describe what you observed separately from a suspected cause. For controller rep
 For a feature or documentation request, explain the problem or use case, the desired result, alternatives tried and relevant build/game context. Keep each report focused on one problem so its reproduction and resolution can be tracked clearly.
 
 Public reports are tracked on GitHub. Release notes will link public reports when a published change addresses them.
+
+## Format-query loading experiment — 2026-10-12
+
+A [separate unreleased Nexus experiment](Game-Demons-Souls#additional-loading-experiment--2026-10-12)
+removed recorder waits before physical-device format capability queries. Those
+queries still called the driver synchronously. Four same-executable, copied-save,
+empty-emulator-cache runs did not show a clear loading or hitch improvement:
+fully drawn world/player/HUD intervals after Offline overlapped at about 74–87
+seconds for the original scheduling and 74–92 seconds for the experiment.
+
+Required waits appeared at queue capacity and pipeline creation instead. A
+smaller named wait total does not by itself establish faster loading; thresholded
+and overlapping diagnostic spans cannot be added as elapsed savings or average
+FPS. The experimental bypass was not retained. Remaining first-use pauses and
+the existing compatibility limits are unchanged.
+
+The comparisons used 1280×720 windowed/Mailbox on RTX 5080 with NVIDIA 591.86;
+global driver-cache isolation was unverified. Capture intervals, an idle gap in
+one control and an initial foreground interruption in the final repeat limit
+the evidence. This is a bounded Nexus result, not a second-area, full-playability
+or steady-FPS result. Published source, previews and releases are unchanged.
