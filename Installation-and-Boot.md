@@ -188,3 +188,14 @@ match it. Old inputs made with a divergent CRLF producer need regeneration for
 the corrected build. Keep the original data when comparing builds, and use
 the preparation instructions for your actual version. A matching producer
 alone does not prove compatibility with changed sources, devices or drivers.
+
+
+### Parallel compute work
+
+The [parallel compute variants experiment](Testing-and-Known-Issues#parallel-compute-variants-experiment--2026-10-12)
+further reduced native-run time for one matched subset and all its retries with
+three workers, while native merge and empty-claims replay checked equal retained
+coverage. It does not establish complete-batch duration, single-worker speedup,
+warm-replay improvement or gameplay performance, and is not included in
+published previews. Keep existing worker-budget limits and use the instructions
+for the version you actually run.

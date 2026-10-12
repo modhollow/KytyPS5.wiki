@@ -366,3 +366,36 @@ This prevents unnecessary regeneration caused by checkout formatting. It is
 not a measured compilation or gameplay speedup, and does not establish reuse
 across actual source, device or driver changes. Published source, previews and
 releases are unchanged. See [prepared-input compatibility](Installation-and-Boot#prepared-input-compatibility).
+
+
+## Parallel compute variants experiment — 2026-10-12
+
+A further unreleased local experiment offers each selected compute pipeline
+variant to the existing worker pool. Previously, all variants of a shader seed
+ran serially on one worker, leaving other workers idle during costly variants.
+The experiment keeps the selected work, existing worker limit, compute-before-
+graphics ordering and overflow reporting. A single worker has no parallelism
+benefit; the comparison below used one process and three workers.
+
+One matched Demon’s Souls preparation subset and every required smaller retry
+retained the same 1,041 unique pipelines on both versions. The first work item
+took about 7 minutes 50 seconds originally and 5 minutes 21 seconds experimentally.
+Summed native-run durations for the subset and its retries were about 9 minutes
+53 seconds and 7 minutes 25 seconds, about 25% lower in this comparison. These
+sums exclude fixture copying, scheduling, analysis and validation; they are
+not complete precompile-batch wall times.
+
+Independent native merging consumed all seven saved work items on each side.
+Replay with empty initial claims reused all 1,041 pipelines, with no new captured
+or omitted pipelines. Replay took about 6.1 seconds originally and 7.3 seconds
+experimentally, so a warm-replay improvement is not established. A fresh lighter
+subset retained the same 269 pipelines and took about 37 seconds originally
+and 33 seconds experimentally. Individual costly calls can take longer while
+running together; lower total CPU cost or energy use is not established.
+
+Roots and the lighter control started with empty application caches. Retries
+preserved their own earlier captures. Tests used Ryzen 7 7800X3D, RTX 5080 and
+NVIDIA 591.86, with no EcoQoS request. Global driver-cache isolation was unverified.
+No universal speedup, full-batch timing, gameplay improvement or resolution of
+the external three-hour report is claimed. Published source, previews and
+releases are unchanged. See [parallel compute work](Installation-and-Boot#parallel-compute-work).
