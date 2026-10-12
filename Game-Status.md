@@ -1,6 +1,6 @@
 # Game status
 
-Last updated: **2026-10-11**. Results apply to the listed build and hardware.
+Last updated: **2026-10-12**. Results apply to the listed build and hardware.
 
 | Game | Tested release/game | Verified progress | Remaining limitation |
 | --- | --- | --- | --- |
@@ -10,4 +10,8 @@ The [preview 2 run record](Game-Demons-Souls#preview-2-test--2026-10-11) identif
 
 ## Separate local development checkpoint — 2026-10-11
 
-An unreleased local candidate reached Nexus character/world/HUD in a measured 1920×1080 borderless fullscreen client after an on-demand restart with the same application caches. The fresh-cache run stayed at Bluepoint; both closed normally without reported device loss. First-use hitches and the earlier stall cause remain unresolved. Boletarian Palace 1-1 is prepared only and unverified. See [the full scope and limitations](Testing-and-Known-Issues#local-fullscreen-test--2026-10-11). Preview 1 remains the published release and retains the separate results in the table above.
+An unreleased local candidate reached Nexus character/world/HUD in a measured 1920×1080 borderless fullscreen client after an on-demand restart with the same application caches. The fresh-cache run stayed at Bluepoint; both closed normally without reported device loss. First-use hitches and the earlier stall cause remained unresolved. Boletarian Palace 1-1 was prepared but not launched in that checkpoint. See [the historical scope and limitations](Testing-and-Known-Issues#local-fullscreen-test--2026-10-11). Published-release results remain separate in the table above.
+
+## Parallel loading development checkpoint — 2026-10-12
+
+A newer unreleased 1280×720 windowed candidate reached Gates of Boletaria and Nexus, with movement/camera, Boletaria combat/healing/death/reload, and a fresh-cache Nexus replay of about 29 minutes of mixed play and observation. Normal closes, including one during loading, succeeded without a detected device-loss report. A controlled comparison observed a shorter loading interval with parallel pipeline creation, with driver-cache isolation and capture-cadence limits. First-use pauses, full rendering correctness, stable FPS and campaign coverage remain unresolved. These results do not update the published previews or source; see [the separate development record](Game-Demons-Souls#parallel-loading-development-checkpoint--2026-10-12).

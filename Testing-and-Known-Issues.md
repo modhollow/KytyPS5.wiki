@@ -1,6 +1,6 @@
 # Testing and known issues
 
-Last updated: **2026-10-11**.
+Last updated: **2026-10-12**.
 
 ## Available source and releases
 
@@ -53,14 +53,28 @@ The first run, using fresh application caches, remained at the Bluepoint screen 
 
 The restart loaded 149 recorded shader inputs, 144 pipeline recipes and both application-managed driver-cache files. On exit it recorded 888 inputs and 803 recipes. These are loaded/saved counts, not counts of successful cache hits. The second run reached more content, so its duration is not a matched loading-speed comparison. New-content pipeline creation still included a synchronous compute creation span of 22.6 seconds and a coarse compile-associated frame pause of 47.4 seconds. Those spans include work and waits; no exclusive driver-compiler time or stable gameplay FPS is established. The earlier Bluepoint stall persisted after compilation stopped, and its cause remains unresolved.
 
+In the initial fullscreen checkpoint, a separate Boletarian Palace save was prepared but not launched. Later area tests are recorded separately below.
+
 **Where the pauses come from, 2026-10-11.** A traced run of a development build at the same settings reached Boletarian Palace 1-1. It recorded every pipeline creation the game waited on:
 - Over 350 seconds the game thread waited on **742 creations, 224.5 seconds in total**. The fog load after Continue is mostly this.
 - They were built one at a time: about 0.41 seconds per compute pipeline and 0.20 seconds per graphics pipeline, with the slowest at 2.94 seconds.
 - The thread was busy compiling (CPU time 95% of wall time) while the rest of the CPU was under-used.
 
-The same path causes the hitches when new areas or effects appear. Building the pipelines a scene needs in parallel is the next planned change; no build includes it yet.
+The same path causes hitches when new areas or effects appear. A newer unreleased candidate builds missing pipelines in parallel during command recording; its separate test scope is below. The published previews retain serial creation.
 
-Boletarian Palace 1-1 entry is prepared in a separate test-save copy with a valid checksum. It has **not been launched or verified** in this checkpoint. Original saves are preserved. A repeatable same-area stand/walk/camera test and warmed restart are needed before claiming a performance improvement.
+## Parallel loading development test — 2026-10-12
+
+An unreleased Windows candidate was tested with Demon’s Souls PPSA01341 version 01.007.000, RTX 5080, NVIDIA 591.86 and Ryzen 7 7800X3D. The client was 1280×720 windowed with Mailbox presentation. Validation, shader validation, dumps and RenderDoc were disabled; the existing on-demand recording, fog and culling overrides were retained. Original saves, settings and caches were preserved; tests used separate copies.
+
+Missing pipelines now build on a load pool when command recording is active. Ordered recording waits preserve each draw or dispatch's pipeline; without recording, creation remains synchronous. Controlled runs of one experimental executable used the same starting save and application-cache copies. The serial replay first showed the world about 172–183 seconds after Continue Offline, versus 49–60 seconds with parallel creation. Ten-second capture intervals bound those observations. The global Windows driver cache was not isolated, so these are not fully cold-driver measurements or a guaranteed speed-up on other systems. An additional background-pressure policy showed no clear benefit and was removed.
+
+The final-policy candidate reached Gates of Boletaria with player, HUD and world visible. Movement, camera changes, combat, healing and death/reload responded. A separate fresh-cache Nexus replay lasted about 29 minutes of mixed play and observation, with visible floor/step traversal and camera response. It included about 78 seconds of requested movement/action holds; it was not continuous movement for the whole session. A normal close during loading also exited successfully. All these runs closed normally without a detected device-loss report.
+
+A later build of the same change also passed a fresh-cache Nexus check lasting 589.4 seconds: movement off the steps, lateral movement, camera response and healing-item use were visible, followed by a normal close. This was a short final-build smoke test, separate from the longer replay above.
+
+First encounters still cause pauses. Complete rendering correctness, stable gameplay FPS, a full campaign, other GPUs and a 1080p performance improvement remain unverified. Thresholded compile and recording-wait logs overlap and cannot establish average FPS. These changes are not included in the published previews or currently published source. See [the separate game record](Game-Demons-Souls#parallel-loading-development-checkpoint--2026-10-12).
+
+## GPU translation research
 
 ### GPU-assisted shader translation
 

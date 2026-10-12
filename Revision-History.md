@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Documented parallel-loading development comparisons and two-scene gameplay checks. | Unreleased 720p results, normal shutdown, cache/capture limitations and remaining first-use pauses are distinguished from the published previews; no new source or binary release. |
 | 2026-10-10 | Added Demon’s Souls compatibility documentation, installation and boot instructions, known limitations, and pinned source credits. | Available public source is distinguished from the unreleased experimental test build. No custom binary release was published. |
 | 2026-10-10 | Documentation maintenance review completed. | Installation instructions, compatibility results and source credits remain unchanged. No new emulator build or release. |
 | 2026-10-10 | Earlier local-baseline boot result documented. | Startup stopped before the first rendered frame; the current public source revision remains untested here. |

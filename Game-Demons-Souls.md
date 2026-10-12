@@ -1,6 +1,6 @@
 # Demon’s Souls
 
-Last updated: **2026-10-11**. For setup, see [installation and boot](Installation-and-Boot); for current limitations and availability, see [Testing and Known Issues](Testing-and-Known-Issues).
+Last updated: **2026-10-12**. For setup, see [installation and boot](Installation-and-Boot); for current limitations and availability, see [Testing and Known Issues](Testing-and-Known-Issues).
 
 ## Preview 2 test — 2026-10-11
 
@@ -37,7 +37,13 @@ Windows/Linux build-and-test, five GPU regression groups and isolated Windows CL
 
 ## Unreleased 1080p fullscreen checkpoint — 2026-10-11
 
-A separate newer local candidate reached Nexus character/world/HUD in a captured 1920×1080 borderless fullscreen client after reusing application caches, without a full precompile. The initial fresh-cache run remained at Bluepoint; both tests closed normally without reported device loss. New-content creation hitches remain. No stable FPS or complete controlled-route comparison was measured. Boletarian Palace 1-1 is prepared only, with loading and gameplay still unverified. See [the scoped test and GPU-translation findings](Testing-and-Known-Issues#local-fullscreen-test--2026-10-11). These observations do not certify the released preview’s fullscreen behavior; preview 1 remains the available release.
+A separate local candidate reached Nexus character/world/HUD in a captured 1920×1080 borderless fullscreen client after reusing application caches, without a full precompile. The initial fresh-cache run remained at Bluepoint; both tests closed normally without reported device loss. New-content creation hitches remained. No stable FPS or complete controlled-route comparison was measured. Boletarian Palace 1-1 was prepared but not launched in that checkpoint. See [the scoped test and GPU-translation findings](Testing-and-Known-Issues#local-fullscreen-test--2026-10-11). These historical observations do not certify the published previews’ fullscreen behavior.
+
+## Parallel loading development checkpoint — 2026-10-12
+
+A separate unreleased candidate reached Gates of Boletaria and Nexus at 1280×720 windowed on Windows 11, Ryzen 7 7800X3D and RTX 5080/NVIDIA 591.86, using PPSA01341 version 01.007.000. Boletaria testing confirmed player/world/HUD, movement, camera, combat, healing and death/reload. The fresh-cache Nexus replay confirmed movement between floor, steps and NPC positions and camera response during about 29 minutes of mixed play and observation. It included about 78 seconds of requested input holds, not continuous traversal throughout the session. A normal close during loading also succeeded. No device-loss report was detected in these bounded runs; originals were preserved.
+
+Parallel creation reduced the observed Continue Offline-to-world interval in a controlled 720p comparison, while first-use pauses remain. Complete rendering, stable FPS, campaign progress and results at other resolutions or on other hardware remain unverified. This candidate is not in the published previews or currently published source. See [the comparison and its cache limitations](Testing-and-Known-Issues#parallel-loading-development-test--2026-10-12).
 
 ## Tested configuration
 
