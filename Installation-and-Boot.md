@@ -56,6 +56,8 @@ A supported ZArchive `.zar` dump can also be selected; its archive root must con
 
 For the supplied preview package, double-click **launcher.cmd**. It opens **launcher.ps1** using the factory **launcher-settings.json**. Select the game directory, resolution and language, then click **Play**. Play invokes **run-windows.ps1** with the editable **launch.json** profile.
 
+For the published previews, start `launcher.cmd` from Explorer. Starting that batch file inside PowerShell 7 can fail at Play with "Get-FileHash is not recognized". A separately tested development correction is unreleased; see [the script-launcher limitation](Testing-and-Known-Issues#script-launcher-from-powershell-7).
+
 | Setting | Preview starting value |
 | --- | --- |
 | Requested game window | 1280×720, bordered |

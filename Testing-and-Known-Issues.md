@@ -111,6 +111,12 @@ The useful GPU prototype compared synthetic CPU/GPU results and included upload,
 | Precompile | Defaults to the physical cores less one at reduced power; on the test PC, peak CPU power fell from 71 W to 50 W for the same work | A full precompile takes roughly twice as long (estimate); `-FullSpeed` restores the old behaviour |
 | Build/package checks | Windows: 19 tests, installation, isolated loader start; Linux (no Qt): 19 tests | Hosted macOS build still fails; no macOS or Linux package |
 
+### Script launcher from PowerShell 7
+
+In the published previews, starting `launcher.cmd` inside PowerShell 7 can make its Windows PowerShell child select incompatible inherited modules. Play then fails with "Get-FileHash is not recognized" before the game starts. Start the supplied `launcher.cmd` from Explorer for those versions.
+
+A development correction resets the inherited module path only inside the launcher's batch scope, allowing Windows PowerShell to rebuild its own defaults while preserving the caller's environment. Isolated tests exercise the actual launcher entry point and Play/precompile command builders with both an incompatible first module and a normal parent. All four routes hash successfully after the correction; the failing-before cases and caller preservation are checked. This establishes command-chain behavior, not a gameplay or performance result. The correction is not included in the published previews or currently published source.
+
 ### Launcher settings compatibility
 
 Preview 2's Qt launcher can remove settings it does not recognize when saving a configuration created by another launcher version. Back up the settings file shown in the launcher before switching builds. This affects both global settings and settings for individual games. Restoring a whole older file can also restore validation, shader-dump or RenderDoc settings; compare individual values before restoring them.
