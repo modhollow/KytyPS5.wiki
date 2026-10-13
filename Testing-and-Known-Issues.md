@@ -483,3 +483,14 @@ This development change follows the startup replay above and is not part of any 
   - The title screen ran at 60 FPS 24 seconds after start.
   - Going from Continue to the Nexus built 1 pipeline on demand; the first visit had built 908.
 - **Limits.** The first visit to an area still compiles on demand. The Nexus frame rate is unchanged by this. Published source and previews are unchanged.
+
+## Faster shader precompile — 2026-10-13
+
+These are development changes to the Demon's Souls shader precompile, not part of any published preview. All of it was measured on one machine: Demon's Souls PPSA01341 v01.007.000, an RTX 5080 with NVIDIA 591.86, a Ryzen 7 7800X3D (8 cores / 16 threads) and 64 GB of memory. Every run started from empty caches.
+
+- **Default settings use the CPU.** The precompile used to run 2 processes of 3 threads, which kept only about 40 % of an 8-core CPU busy, and was on course for about 3.5 hours. It now fills the allowed cores, less one, with two-thread processes. The same first part of the work finished in about half the time at about 80 % CPU.
+- **The largest shaders compile faster.** A few compute shaders that read many formatted buffers were turned into enormous programs: one became about 2 million SPIR-V words and took over 3 minutes to compile. The format decoding is now shared within each shader instead of repeated at every read. That roughly halves those compiles, and compute precompile time fell by about 29 %.
+- **Whole precompile, default settings:** about **1 h 27 min**. A second start then loaded into the Nexus at 55–60 FPS, with no compile pauses, and rendering looked correct.
+- **Quick option.** The precompile now builds the shaders recorded play uses first. A new option builds only those: **about 24 minutes**. On the same Nexus route that gave 59–60 FPS and no compile pauses. Areas no recording reached still compile when first visited, or with a later full precompile, which keeps what the quick run made.
+- **Tried and not kept:** making face culling dynamic state. The driver already treated those pipeline variants as one, so it saved nothing.
+- **Limits.** One GPU, one driver and one game. Older precompiled caches do not match the new shaders, so precompile again after updating. Published source and previews are unchanged.
