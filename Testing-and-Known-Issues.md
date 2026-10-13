@@ -34,20 +34,12 @@ The complete [Chen source scope](Sources-and-Credits#chen-implementation-scope) 
 
 ### KytyPS5-v20261013 — 2026-10-13
 
-Demon’s Souls **PPSA01341 version 01.007.000**, **RTX 5080, driver 591.86**, Ryzen 7 7800X3D, Windows 11. The release ZIP was extracted fresh. A 15-minute precompile (`precompile-windows.ps1 -Minutes 15`) took about 17 minutes including the first-start preparation and stored 1,869 MB. Each of six areas was then started from its own save, with a fresh copy of that cache, through `run-windows.ps1` in a 1280×720 window. Every area used the same scripted route: title, Continue, the fog load, about a minute of walking and camera turns, then 45 seconds standing. A slow frame is one of 100 ms or more.
+**Correction (2026-10-13):** an earlier version of this section showed six area results. Those runs never reached the areas: the scripted route pressed its buttons during the logos, and every run measured the game's opening cinematic. The results are withdrawn. A corrected area test, with cutscenes skipped and each area verified from screenshots, will replace this section.
 
-| Area | Slow frames | Their total | Worst |
-| --- | --- | --- | --- |
-| Nexus | 7 | 1.6 s | 0.42 s |
-| Boletarian Palace | 11 | 4.6 s | 1.9 s |
-| Shrine of Storms | 6 | 1.7 s | 0.47 s |
-| Tower of Latria | 6 | 1.3 s | 0.32 s |
-| Valley of Defilement | 5 | 1.3 s | 0.37 s |
-| Stonefang Tunnel | 5 | 1.2 s | 0.33 s |
-
-No area crashed. The route's frame readings showed 60 FPS. Runs in which the game window lost keyboard focus were repeated, and only complete routes are counted. Fullscreen 1920×1080 was not part of this test.
-
-The opt-in background precompile (`run-windows.ps1 -BackgroundPrecompile`) was also checked from the release package. It continued the partial precompile while the game ran (58 batches in 4½ minutes) and stopped when the game closed. A script reading the launch script's output returned when the game exited, without waiting for the precompile.
+Verified on this build (Ryzen 7 7800X3D, RTX 5080, NVIDIA 591.86, Windows 11):
+- **15-minute precompile:** finished in about 17 minutes including the first-start preparation and stored 1,869 MB.
+- **Game start:** the game started from the release ZIP and played its intro without a crash.
+- **Background precompile:** it continued during a session (58 batches in 4½ minutes) and stopped when the game closed. A script reading the launch script's output returned when the game exited. Its effect on gameplay frame times has not been measured.
 
 ### Preview 2 — 2026-10-11
 
@@ -132,12 +124,12 @@ The useful GPU prototype compared synthetic CPU/GPU results and included upload,
 
 | Area | KytyPS5-v20261013 result | Remaining limits |
 | --- | --- | --- |
-| Progression | Continue, fog load and a short walk in six areas from their saves, at 1280×720 windowed | Combat, other areas and campaign progress unverified |
-| Stutter | With a 15-minute precompile: 5–11 slow frames per area; the worst 0.3–0.5 s, Boletarian Palace 1.9 s | Places the precompiled part does not cover still compile on first visit; a longer budget or the whole precompile covers more |
+| Progression | Game start and intro from the release ZIP, 1280×720 windowed | Area gameplay not yet re-tested in this release (see the correction above) |
+| Stutter | Not measured in gameplay for this release | Places the precompiled part does not cover still compile on first visit |
 | Caches | New shader-cache identity | Caches from earlier builds are prepared again; an earlier precompile has to be run again |
 | Display | 1280×720 windowed renders | Fullscreen 1920×1080 not re-tested in this release; windowed 1920×1080 on a 1920×1080 desktop can stay black |
 | Scripts | `launcher.cmd`, `run-windows.ps1` and the precompile work from a normal folder | **A folder whose name contains `[` or `]` stops the scripts** ("missing ...kyty_emulator.exe"); extract to a folder without brackets |
-| Background precompile | Opt-in; continued the precompile during play and stopped with the game | Measured on one 8-core PC; untested on CPUs with fewer cores |
+| Background precompile | Opt-in; continued the precompile during a session and stopped with the game | Gameplay frame-time effect unmeasured; untested on CPUs with fewer cores |
 | Build checks | Windows: 28 tests, installation and `--help`; Linux (no Qt): 23 tests | No macOS run; no Linux or macOS package |
 
 **Preview 2** shares preview 1's limits below. Its own test (above) adds and confirms:

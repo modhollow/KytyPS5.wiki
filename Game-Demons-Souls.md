@@ -6,20 +6,12 @@ Last updated: **2026-10-12**. For setup, see [installation and boot](Installatio
 
 Release [KytyPS5-v20261013](https://github.com/modhollow/KytyPS5/releases/tag/v20261013), source [`446b9f60`](https://github.com/modhollow/KytyPS5/tree/446b9f60d135f4da179100138caefc502e915663).
 
-Demon’s Souls **PPSA01341 version 01.007.000**, **RTX 5080, driver 591.86**, Ryzen 7 7800X3D, Windows 11. The release ZIP was extracted fresh. A 15-minute precompile (`precompile-windows.ps1 -Minutes 15`) took about 17 minutes including the first-start preparation and stored 1,869 MB. Each of six areas was then started from its own save, with a fresh copy of that cache, through `run-windows.ps1` in a 1280×720 window. Every area used the same scripted route: title, Continue, the fog load, about a minute of walking and camera turns, then 45 seconds standing. A slow frame is one of 100 ms or more.
+**Correction (2026-10-13):** an earlier version of this section showed six area results. Those runs never reached the areas: the scripted route pressed its buttons during the logos, and every run measured the game's opening cinematic. The results are withdrawn. A corrected area test, with cutscenes skipped and each area verified from screenshots, will replace this section.
 
-| Area | Slow frames | Their total | Worst |
-| --- | --- | --- | --- |
-| Nexus | 7 | 1.6 s | 0.42 s |
-| Boletarian Palace | 11 | 4.6 s | 1.9 s |
-| Shrine of Storms | 6 | 1.7 s | 0.47 s |
-| Tower of Latria | 6 | 1.3 s | 0.32 s |
-| Valley of Defilement | 5 | 1.3 s | 0.37 s |
-| Stonefang Tunnel | 5 | 1.2 s | 0.33 s |
-
-No area crashed. The route's frame readings showed 60 FPS. Runs in which the game window lost keyboard focus were repeated, and only complete routes are counted. Fullscreen 1920×1080 was not part of this test.
-
-The opt-in background precompile (`run-windows.ps1 -BackgroundPrecompile`) was also checked from the release package. It continued the partial precompile while the game ran (58 batches in 4½ minutes) and stopped when the game closed. A script reading the launch script's output returned when the game exited, without waiting for the precompile.
+Verified on this build (Ryzen 7 7800X3D, RTX 5080, NVIDIA 591.86, Windows 11):
+- **15-minute precompile:** finished in about 17 minutes including the first-start preparation and stored 1,869 MB.
+- **Game start:** the game started from the release ZIP and played its intro without a crash.
+- **Background precompile:** it continued during a session (58 batches in 4½ minutes) and stopped when the game closed. A script reading the launch script's output returned when the game exited. Its effect on gameplay frame times has not been measured.
 
 ## Preview 2 test — 2026-10-11
 
