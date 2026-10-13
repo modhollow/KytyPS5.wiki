@@ -111,6 +111,8 @@ Use [the issue chooser](https://github.com/modhollow/KytyPS5/issues/new/choose) 
 
 Close the emulator, back up settings and saves, preserve the old complete package, and extract each update into a separate short writable folder. Read its version notes and verify its checksums. Replace the complete application rather than mixing executables and libraries from different releases.
 
+KytyPS5-v20261013 and earlier packages keep saves in the package's `_SaveData` folder and shader caches in `_PipelineCache`: to keep them, copy both folders from the old package into the new one before its first start. A development change that is not released yet keeps them instead in `%LOCALAPPDATA%\KytyPS5\SaveData` and `PipelineCache`, which every later build uses without copying; its first start copies a package's own `_SaveData` and `_PipelineCache` there, and the launcher's "Import from a previous build..." brings in another build's folder (see the [revision history](Revision-History)).
+
 ### Cache compatibility between versions
 
 The [pipeline cache implementation](https://github.com/modhollow/KytyPS5/blob/635289e89b89bb689ecc48779c139b3f4d97748e/src/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp) identifies source/producer, device and driver state. Reuse depends on the actual cache type and identity checks. Do not rename or alter metadata to make another build accept it. Loaded bytes and entry counts do not prove successful reuse during a scene.
