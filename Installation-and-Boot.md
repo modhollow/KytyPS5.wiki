@@ -6,17 +6,17 @@ Install KytyPS5 on Windows and add your own legally obtained Demon’s Souls PS5
 
 ### Published Windows package
 
-1. Open [Demon’s Souls preview 2](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2) and download **KytyPS5-v0.3.0-demons-souls-preview.2-windows-x64.zip** and **SHA256SUMS.txt**. Preview 1 remains available on the [releases page](https://github.com/modhollow/KytyPS5/releases).
+1. Open [KytyPS5-v20261013](https://github.com/modhollow/KytyPS5/releases/tag/v20261013) and download **KytyPS5-v20261013.zip** and **SHA256SUMS.txt**. Earlier previews remain available on the [releases page](https://github.com/modhollow/KytyPS5/releases).
 2. Compare the ZIP’s SHA256 with its entry in SHA256SUMS.txt:
 
 ```powershell
-Get-FileHash ".\KytyPS5-v0.3.0-demons-souls-preview.2-windows-x64.zip" -Algorithm SHA256
+Get-FileHash ".\KytyPS5-v20261013.zip" -Algorithm SHA256
 ```
 
-3. Extract the complete ZIP into a short, writable folder. Keep its executables, DLLs, Qt plugins, scripts, profile and license notices together. Launch from the extracted folder.
+3. Extract the complete ZIP into a short, writable folder whose name has no `[` or `]` (the scripts stop in such a folder). Keep its executables, DLLs, Qt plugins, scripts, profile and license notices together. Launch from the extracted folder.
 4. Install the x64 [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed, including for missing MSVCP140.dll or VCRUNTIME140.dll errors.
 
-The package requires Windows x64, an **x86-64-v3 CPU** with AVX2, FMA and BMI2, and a Vulkan-capable graphics driver. Tested hardware is listed on the [game page](Game-Demons-Souls#preview-2-test--2026-10-11); that hardware record is separate from minimum requirements. No game, system software, keys, saves, extracted shaders or driver caches are included.
+The package requires Windows x64, an **x86-64-v3 CPU** with AVX2, FMA and BMI2, and a Vulkan-capable graphics driver. Tested hardware is listed on the [game page](Game-Demons-Souls#kytyps5-v20261013-test--2026-10-13); that hardware record is separate from minimum requirements. No game, system software, keys, saves, extracted shaders or driver caches are included.
 
 ### Build the available Windows source
 
@@ -27,7 +27,7 @@ Open Developer PowerShell for VS 2022 with an x64 environment, then clone the ta
 ```powershell
 git -c core.autocrlf=false clone https://github.com/modhollow/KytyPS5.git
 Set-Location .\KytyPS5
-git checkout --detach v0.3.0-demons-souls-preview.2
+git checkout --detach v20261013
 git submodule update --init --recursive
 $qtPrefix = Read-Host "Qt 6.10.3 MSVC 2022 64-bit installation directory"
 cmake -S . -B _Build/windows -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH="$qtPrefix" -DKYTY_MARCH=x86-64-v3 -DKYTY_BUILD_ORIGIN=Fork -DKYTY_BUILD_REPOSITORY=modhollow/KytyPS5
@@ -54,13 +54,13 @@ A supported ZArchive `.zar` dump can also be selected; its archive root must con
 
 ## 3. Boot through the launcher
 
-For the supplied preview package, double-click **launcher.cmd**. It opens **launcher.ps1** using the factory **launcher-settings.json**. Select the game directory, resolution and language, then click **Play**. Play invokes **run-windows.ps1** with the editable **launch.json** profile.
+For the supplied package, double-click **launcher.cmd**. It opens **launcher.ps1** using the factory **launcher-settings.json**. Select the game directory, resolution and language, then click **Play**. Play invokes **run-windows.ps1** with the editable **launch.json** profile.
 
-For the published previews, start `launcher.cmd` from Explorer. Starting that batch file inside PowerShell 7 can fail at Play with "Get-FileHash is not recognized". A separately tested development correction is unreleased; see [the script-launcher limitation](Testing-and-Known-Issues#script-launcher-from-powershell-7).
+From KytyPS5-v20261013, `launcher.cmd` also works when started from a PowerShell 7 window. For preview 1 and preview 2, start it from Explorer; started inside PowerShell 7 they can fail at Play with "Get-FileHash is not recognized" (see [the script-launcher limitation](Testing-and-Known-Issues#script-launcher-from-powershell-7)).
 
-| Setting | Preview starting value |
+| Setting | Package starting value |
 | --- | --- |
-| Requested game window | 1280×720, bordered |
+| Requested game window | 1920×1080 fullscreen |
 | Shader preparation | On-demand recording |
 | Ahead-of-time prefetch | Disabled |
 | Preparation workers | 4 |
@@ -70,7 +70,7 @@ For the published previews, start `launcher.cmd` from Explorer. Starting that ba
 
 Choose resolution before launching. The game window’s tested display behavior is recorded under [Known Issues](Testing-and-Known-Issues#known-limitations). Fog changes the image; edit its KYTY_GAME_CONVARS entry in launch.json if desired. No performance benefit from these overrides is established.
 
-The **Precompile shaders** button starts optional offline preparation through precompile-windows.ps1. On first use, Play may still list shaders, create seed metadata and prepare static inputs. On-demand mode skips full offline pipeline preparation; it does not remove every first-use step. Complete first-use duration has not been measured for this package. Follow the [preparation explanation](#understanding-shader-preparation) and the [tested limitations](Testing-and-Known-Issues).
+The **Precompile shaders** button starts optional offline preparation through precompile-windows.ps1. From KytyPS5-v20261013 the precompile can also be run for a fixed time and continued later; see [precompile time budget](#precompile-time-budget-and-background-precompile). On first use, Play may still list shaders, create seed metadata and prepare static inputs. On-demand mode skips full offline pipeline preparation; it does not remove every first-use step. Complete first-use duration has not been measured for this package. Follow the [preparation explanation](#understanding-shader-preparation) and the [tested limitations](Testing-and-Known-Issues).
 
 The separate **Qt launcher.exe** scans game folders in its global settings. Add the folder containing your dump, select the detected game, set the game options and launch. For a source build, open `_Build/windows/install/launcher.exe`. Qt settings and direct-emulator settings are separate from the PowerShell launch profile.
 
@@ -140,6 +140,17 @@ Full preparation moves known work before gameplay. Preparing only a recorded sce
 For a useful timing report, record the exact release, game version, GPU/driver, preparation scope, worker settings, cache reuse and completed wall time. Preserve compatible caches according to that build's documented identity checks. New states can still require compilation; no fixed duration, complete unseen-state coverage or gameplay frame rate is established here.
 
 
+## Precompile time budget and background precompile
+
+From KytyPS5-v20261013, the precompile can stop after a time budget and continue where it stopped on the next run. The shaders recorded play uses most are compiled first, so a short run covers the places visited most. From a fresh Windows PowerShell window in the complete extracted package folder:
+
+```powershell
+$gamePath = Read-Host "Game folder or .zar file"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\precompile-windows.ps1 -Game "$gamePath" -Minutes 15
+```
+
+`-RecordedOnly` compiles only what recorded play uses (about 24 minutes on the test PC); without either option the whole precompile runs (about 1 h 27 min on the test PC). To continue a partial precompile at idle priority while the game runs, start the game with `run-windows.ps1 -BackgroundPrecompile`; what it finished is merged before the next start. Times depend on the CPU, GPU and driver; the results above are from one Ryzen 7 7800X3D / RTX 5080 PC. See [the tested results](Testing-and-Known-Issues#kytyps5-v20261013--2026-10-13).
+
 ## Windows precompile power options
 
 Preview 2's Windows preparation script uses a reduced worker budget and enables
@@ -163,9 +174,9 @@ Use the power options supported by your version. Preserve original saves and
 caches; record the build, worker settings and shard logs for a comparison. See
 [the preparation report and retry counters](Testing-and-Known-Issues#windows-shader-preparation-report).
 
-An unreleased development correction retains the bounded worker budget while
-making EcoQoS an explicit `-EcoQoS` option; `-FullSpeed` overrides it. Those new
-defaults and retry changes are not included in the published previews.
+KytyPS5-v20261013 retains the bounded worker budget while making EcoQoS an
+explicit `-EcoQoS` option; `-FullSpeed` overrides it. Preview 1 and preview 2
+keep the earlier defaults.
 
 
 ### Preparation experiment coverage
@@ -173,8 +184,8 @@ defaults and retry changes are not included in the published previews.
 The [local binary-capture ordering experiment](Testing-and-Known-Issues#binary-preparation-ordering-experiment--2026-10-12)
 measured one preparation subset and its retries, with equal retained pipeline
 coverage verified by native merge and replay. It does not establish a complete
-precompile duration, cross-build upgrade safety or gameplay performance, and
-the experimental ordering is not included in published previews. Use the
+precompile duration, cross-build upgrade safety or gameplay performance. The
+ordering is included in KytyPS5-v20261013. Use the
 script and power options documented for your actual version, and preserve
 original caches and saves when comparing preparation results.
 
@@ -182,7 +193,7 @@ original caches and saves when comparing preparation results.
 ### Prepared-input compatibility
 
 Prepared inputs are tied to their producer and other compatibility checks.
-The [unreleased checkout-format correction](Testing-and-Known-Issues#prepared-input-identity-across-checkout-formats--2026-10-12)
+The [checkout-format correction](Testing-and-Known-Issues#prepared-input-identity-across-checkout-formats--2026-10-12), included in KytyPS5-v20261013,
 preserves the established LF producer while making equivalent CRLF checkouts
 match it. Old inputs made with a divergent CRLF producer need regeneration for
 the corrected build. Keep the original data when comparing builds, and use
@@ -196,8 +207,8 @@ The [parallel compute variants experiment](Testing-and-Known-Issues#parallel-com
 further reduced native-run time for one matched subset and all its retries with
 three workers, while native merge and empty-claims replay checked equal retained
 coverage. It does not establish complete-batch duration, single-worker speedup,
-warm-replay improvement or gameplay performance, and is not included in
-published previews. Keep existing worker-budget limits and use the instructions
+warm-replay improvement or gameplay performance. It is included in
+KytyPS5-v20261013. Keep existing worker-budget limits and use the instructions
 for the version you actually run.
 
 
@@ -206,7 +217,7 @@ also reduced measured time for one three-worker subset and its required retries,
 with equal native-validated retained coverage. It kept the worker budget and
 single-worker order and required no new setting. The lighter control was
 unchanged; complete-batch timing and gameplay performance remain unverified.
-This local scheduling experiment is not included in published previews.
+This scheduling is included in KytyPS5-v20261013.
 
 
 ### Prepared inputs and saved pipelines

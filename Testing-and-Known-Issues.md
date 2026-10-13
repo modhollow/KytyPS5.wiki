@@ -1,10 +1,22 @@
 # Testing and known issues
 
-Last updated: **2026-10-12**.
+Last updated: **2026-10-13**.
 
 ## Available source and releases
 
-[Demon’s Souls preview 2](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2) is the current release, built from [`b3266317`](https://github.com/modhollow/KytyPS5/tree/b3266317dfc1a8f0149900653640301e274e13a0). It is preview 1's source plus four changes:
+[KytyPS5-v20261013](https://github.com/modhollow/KytyPS5/releases/tag/v20261013) is the current release, built from [`446b9f60`](https://github.com/modhollow/KytyPS5/tree/446b9f60d135f4da179100138caefc502e915663). It is preview 2's source plus:
+- a precompile time budget (`-Minutes`) that compiles the shaders recorded play uses most first and continues later where it stopped, and `-RecordedOnly`;
+- a faster whole precompile: more, smaller compile processes, large compute modules first and compute variants spread over the workers (on the test PC about 3½ h -> 1 h 27 min);
+- an opt-in background precompile while the game runs (`run-windows.ps1 -BackgroundPrecompile`);
+- load-time pipelines built on several workers in parallel;
+- the Qt launcher applying the package's `launch.json` profile and keeping settings it does not know;
+- `launcher.cmd` working when started from a PowerShell 7 window;
+- precompile power saving as an explicit option (`-EcoQoS`);
+- Vulkan cache feedback in the opt-in pipeline-creation trace.
+
+This build translates some shaders differently, so caches from earlier builds are not reused. It ships the Windows x64 package (`KytyPS5-v20261013.zip`), corresponding source and SHA256SUMS. Follow [installation and boot](Installation-and-Boot).
+
+[Demon’s Souls preview 2](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.2) remains available, built from [`b3266317`](https://github.com/modhollow/KytyPS5/tree/b3266317dfc1a8f0149900653640301e274e13a0). It is preview 1's source plus four changes:
 - native Windows paths for pipeline-cache files;
 - pipeline-binary files saved and opened past the 260-character path limit;
 - a cooler default for the optional precompile;
@@ -12,13 +24,30 @@ Last updated: **2026-10-12**.
 
 It ships the Windows x64 package, corresponding source and SHA256SUMS. Its shader-cache identity is unchanged from the previous build, so compatible caches are reused with the same GPU and driver.
 
-This fork's `main` branch is now level with upstream KytyPS5 `main` and includes preview 2. The Demon's Souls integration is based on an older upstream snapshot, so only upstream changes that fit it were taken into `main`: load exec, PlayGo `plgx` chunks, `sceAgcSetNop` and private-format byte sizes. HDR output, the newer launcher layout and upstream's newer shader-recompiler and renderer changes are not part of this fork yet. Rebasing the Demon's Souls work onto current upstream is planned.
+This fork's `main` branch is level with upstream KytyPS5 `main` (as of 2026-10-13) and includes KytyPS5-v20261013. The Demon's Souls integration is based on an older upstream snapshot, so only upstream changes that fit it were taken into `main`: load exec, PlayGo `plgx` chunks, `sceAgcSetNop`, private-format byte sizes and a file-truncate system call alias. HDR output, the newer launcher layout and upstream's newer shader-recompiler and renderer changes are not part of this fork yet. Rebasing the Demon's Souls work onto current upstream is planned.
 
 [Demon’s Souls preview 1](https://github.com/modhollow/KytyPS5/releases/tag/v0.3.0-demons-souls-preview.1) is this fork’s first custom Windows release. Its [tested source `635289e8`](https://github.com/modhollow/KytyPS5/tree/635289e89b89bb689ecc48779c139b3f4d97748e) includes the complete Chen integration and general controller, cache, memory and build corrections. Windows x64, corresponding source with pinned dependencies and notices, and SHA256SUMS are provided together. Follow [installation and boot](Installation-and-Boot).
 
 The complete [Chen source scope](Sources-and-Credits#chen-implementation-scope) includes the original 75aa4b9e snapshot and eight later commits through e019e72d. The public vibration-intensity slider predates this update. Controller regression tests and intensity 100 in the profile do not establish a new physical-vibration observation in this preview. Earlier local physical feedback is kept in the [historical run record](Game-Demons-Souls#indoor-hub-and-confirmed-controller-feedback--2026-10-10).
 
 ## Latest completed gameplay test
+
+### KytyPS5-v20261013 — 2026-10-13
+
+Demon’s Souls **PPSA01341 version 01.007.000**, **RTX 5080, driver 591.86**, Ryzen 7 7800X3D, Windows 11. The release ZIP was extracted fresh. A 15-minute precompile (`precompile-windows.ps1 -Minutes 15`) took about 17 minutes including the first-start preparation and stored 1,869 MB. Each of six areas was then started from its own save, with a fresh copy of that cache, through `run-windows.ps1` in a 1280×720 window. Every area used the same scripted route: title, Continue, the fog load, about a minute of walking and camera turns, then 45 seconds standing. A slow frame is one of 100 ms or more.
+
+| Area | Slow frames | Their total | Worst |
+| --- | --- | --- | --- |
+| Nexus | 7 | 1.6 s | 0.42 s |
+| Boletarian Palace | 11 | 4.6 s | 1.9 s |
+| Shrine of Storms | 6 | 1.7 s | 0.47 s |
+| Tower of Latria | 6 | 1.3 s | 0.32 s |
+| Valley of Defilement | 5 | 1.3 s | 0.37 s |
+| Stonefang Tunnel | 5 | 1.2 s | 0.33 s |
+
+No area crashed. The route's frame readings showed 60 FPS. Runs in which the game window lost keyboard focus were repeated, and only complete routes are counted. Fullscreen 1920×1080 was not part of this test.
+
+The opt-in background precompile (`run-windows.ps1 -BackgroundPrecompile`) was also checked from the release package. It continued the partial precompile while the game ran (58 batches in 4½ minutes) and stopped when the game closed. A script reading the launch script's output returned when the game exited, without waiting for the precompile.
 
 ### Preview 2 — 2026-10-11
 
@@ -99,6 +128,18 @@ The useful GPU prototype compared synthetic CPU/GPU results and included upload,
 
 ## Known limitations
 
+**KytyPS5-v20261013**, from its test above:
+
+| Area | KytyPS5-v20261013 result | Remaining limits |
+| --- | --- | --- |
+| Progression | Continue, fog load and a short walk in six areas from their saves, at 1280×720 windowed | Combat, other areas and campaign progress unverified |
+| Stutter | With a 15-minute precompile: 5–11 slow frames per area; the worst 0.3–0.5 s, Boletarian Palace 1.9 s | Places the precompiled part does not cover still compile on first visit; a longer budget or the whole precompile covers more |
+| Caches | New shader-cache identity | Caches from earlier builds are prepared again; an earlier precompile has to be run again |
+| Display | 1280×720 windowed renders | Fullscreen 1920×1080 not re-tested in this release; windowed 1920×1080 on a 1920×1080 desktop can stay black |
+| Scripts | `launcher.cmd`, `run-windows.ps1` and the precompile work from a normal folder | **A folder whose name contains `[` or `]` stops the scripts** ("missing ...kyty_emulator.exe"); extract to a folder without brackets |
+| Background precompile | Opt-in; continued the precompile during play and stopped with the game | Measured on one 8-core PC; untested on CPUs with fewer cores |
+| Build checks | Windows: 28 tests, installation and `--help`; Linux (no Qt): 23 tests | No macOS run; no Linux or macOS package |
+
 **Preview 2** shares preview 1's limits below. Its own test (above) adds and confirms:
 
 | Area | Preview 2 result | Remaining limits |
@@ -113,21 +154,21 @@ The useful GPU prototype compared synthetic CPU/GPU results and included upload,
 
 ### Script launcher from PowerShell 7
 
-In the published previews, starting `launcher.cmd` inside PowerShell 7 can make its Windows PowerShell child select incompatible inherited modules. Play then fails with "Get-FileHash is not recognized" before the game starts. Start the supplied `launcher.cmd` from Explorer for those versions.
+In preview 1 and preview 2, starting `launcher.cmd` inside PowerShell 7 can make its Windows PowerShell child select incompatible inherited modules. Play then fails with "Get-FileHash is not recognized" before the game starts. Start the supplied `launcher.cmd` from Explorer for those versions.
 
-A development correction resets the inherited module path only inside the launcher's batch scope, allowing Windows PowerShell to rebuild its own defaults while preserving the caller's environment. Isolated tests exercise the actual launcher entry point and Play/precompile command builders with both an incompatible first module and a normal parent. All four routes hash successfully after the correction; the failing-before cases and caller preservation are checked. This establishes command-chain behavior, not a gameplay or performance result. The correction is not included in the published previews or currently published source.
+A development correction resets the inherited module path only inside the launcher's batch scope, allowing Windows PowerShell to rebuild its own defaults while preserving the caller's environment. Isolated tests exercise the actual launcher entry point and Play/precompile command builders with both an incompatible first module and a normal parent. All four routes hash successfully after the correction; the failing-before cases and caller preservation are checked. This establishes command-chain behavior, not a gameplay or performance result. The correction is included in KytyPS5-v20261013; preview 1 and preview 2 do not have it.
 
 ### Launcher settings compatibility
 
 Preview 2's Qt launcher can remove settings it does not recognize when saving a configuration created by another launcher version. Back up the settings file shown in the launcher before switching builds. This affects both global settings and settings for individual games. Restoring a whole older file can also restore validation, shader-dump or RenderDoc settings; compare individual values before restoring them.
 
-A preservation correction has passed isolated Windows launcher tests. The tests cover unknown global and game values, known-value updates, reordered and removed game entries, new entries, empty configurations, and migration from an older relative game path to an absolute path. The correction is not included in the published previews or currently published source. The backup guidance above still applies to those versions. No gameplay or performance improvement is claimed from these configuration tests.
+A preservation correction has passed isolated Windows launcher tests. The tests cover unknown global and game values, known-value updates, reordered and removed game entries, new entries, empty configurations, and migration from an older relative game path to an absolute path. The correction is included in KytyPS5-v20261013. The backup guidance above still applies to preview 1 and preview 2. No gameplay or performance improvement is claimed from these configuration tests.
 
 ### Qt launch profile compatibility
 
-The published Qt launcher does not apply the `launch.json` environment defaults used by the script launcher. This can make two launch routes behave differently even when their visible game settings match. For the published previews, use the supplied script launcher from Explorer when you need its packaged defaults; the PowerShell 7 limitation above still applies.
+The Qt launcher of preview 1 and preview 2 does not apply the `launch.json` environment defaults used by the script launcher. This can make two launch routes behave differently even when their visible game settings match. For the published previews, use the supplied script launcher from Explorer when you need its packaged defaults; the PowerShell 7 limitation above still applies.
 
-A development correction has passed isolated Windows tests using a real child process. It reads `launch.json` beside the selected emulator, accepts string-valued environment defaults, and keeps explicit inherited environment values. `KYTY_LAUNCH_PROFILE=0` disables the profile in that corrected build. A missing profile preserves the existing launch behavior; an unreadable or malformed profile reports an error and allows another launch attempt. The profile's `command` metadata is not executed. These tests establish launcher behavior, not game compatibility or performance. The correction is not included in the published previews or currently published source.
+A development correction has passed isolated Windows tests using a real child process. It reads `launch.json` beside the selected emulator, accepts string-valued environment defaults, and keeps explicit inherited environment values. `KYTY_LAUNCH_PROFILE=0` disables the profile in that corrected build. A missing profile preserves the existing launch behavior; an unreadable or malformed profile reports an error and allows another launch attempt. The profile's `command` metadata is not executed. These tests establish launcher behavior, not game compatibility or performance. The correction is included in KytyPS5-v20261013.
 
 The table below describes the published preview 1; the separate local candidate is scoped above.
 
