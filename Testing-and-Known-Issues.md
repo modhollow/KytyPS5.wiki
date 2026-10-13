@@ -455,3 +455,21 @@ Ryzen 7 7800X3D, RTX 5080 and NVIDIA 591.86. Emulator input prefetch, gameplay,
 complete-batch duration and a speed improvement were not tested by this check.
 Published source, previews and releases are unchanged. See
 [prepared inputs and saved pipelines](Installation-and-Boot#prepared-inputs-and-saved-pipelines).
+
+## Recorded pipeline replay at startup — 2026-10-12
+
+This is a development change that is not part of any published preview. The emulator now records the shaders and pipeline setups a game builds into a local file next to its other caches. At the next start it rebuilds those pipelines before the game draws anything.
+
+- **Scope of a record.** It belongs to one game, one emulator shader-compiler version, one GPU and one driver. If any of these changes, the record is discarded and rebuilt automatically.
+- **Privacy.** The record stays on the user's machine and is never uploaded.
+- **Measured on one machine.** Demon's Souls PPSA01341 v01.007.000 on an RTX 5080 (NVIDIA 591.86) with a Ryzen 7 7800X3D. A second start rebuilt about 385 recorded pipelines in under half a second. Up to the same point it then built none during play, and the tester reported that loading felt about ten times faster than the first start.
+- **Limits.** A first visit to a new area still compiles on demand, and very large records would delay the first frame; background warming is planned next. Published source and previews are unchanged.
+
+## Unoptimized-first pipeline builds — 2026-10-12
+
+This development experiment was not retained. It built each missing pipeline with driver optimization disabled first, then replaced it with an optimized build in the background.
+
+- **Setup.** Demon's Souls PPSA01341 v01.007.000 on an RTX 5080 (NVIDIA 591.86) with a Ryzen 7 7800X3D. Each run used its own empty NVIDIA shader disk cache, so the user's global driver cache was left untouched.
+- **Startup replay.** One recorded set of 156 pipelines took 35.4 s with optimized builds and 35.2 s with unoptimized builds. Disabling optimization gave no measurable speedup on this GPU and driver.
+- **Cold area visit (Nexus).** Unoptimized builds still cost about 0.87 s each when made one at a time. Built in parallel on 8 threads during the startup replay, the same pipelines cost about 0.23 s each. On this host parallel building is the useful direction, not skipping optimization.
+- **Limits.** One GPU and driver, one title, local unreleased builds. Other GPUs or drivers may differ. Published source and previews are unchanged.
