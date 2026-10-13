@@ -4,6 +4,7 @@ This page records documentation updates and published-version notes. For current
 
 | Date | Update | Effect |
 | --- | --- | --- |
+| 2026-10-12 | Documented a development change that rebuilds recorded pipelines in the background at startup. | On one RTX 5080/NVIDIA 591.86 host, 908 recorded pipelines were rebuilt in 1.7 s without delaying the first frame, and a warm start to the Nexus compiled 1 pipeline on demand instead of 908. Published source and previews are unchanged. |
 | 2026-10-12 | Recorded a development build-environment correction. | A setup script no longer changes the calling script's variables, which had sent local test builds to the wrong folder. No effect on emulator behavior; published source and previews are unchanged. |
 | 2026-10-12 | Documented an unoptimized-first pipeline build experiment that was not retained. | On one RTX 5080/NVIDIA 591.86 host, disabling driver optimization did not shorten pipeline creation (35.4 s vs 35.2 s for 156 pipelines); parallel creation was the effective direction. Published source and previews are unchanged. |
 | 2026-10-12 | Documented a development change that replays recorded pipelines at startup. | On one RTX 5080/NVIDIA 591.86 host, a second start of Demon's Souls rebuilt about 385 recorded pipelines in under half a second and compiled none on demand up to the same point; first visits still compile. Published source and previews are unchanged. |

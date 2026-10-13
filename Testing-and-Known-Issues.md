@@ -473,3 +473,13 @@ This development experiment was not retained. It built each missing pipeline wit
 - **Startup replay.** One recorded set of 156 pipelines took 35.4 s with optimized builds and 35.2 s with unoptimized builds. Disabling optimization gave no measurable speedup on this GPU and driver.
 - **Cold area visit (Nexus).** Unoptimized builds still cost about 0.87 s each when made one at a time. Built in parallel on 8 threads during the startup replay, the same pipelines cost about 0.23 s each. On this host parallel building is the useful direction, not skipping optimization.
 - **Limits.** One GPU and driver, one title, local unreleased builds. Other GPUs or drivers may differ. Published source and previews are unchanged.
+
+## Background pipeline warming — 2026-10-12
+
+This development change follows the startup replay above and is not part of any published preview. The emulator no longer makes the first frame wait for the whole recorded set. Startup only loads the record, and the pipelines are rebuilt on background threads at below-normal priority. If the game needs one that is not ready yet, that one is built immediately or waited for, and nothing is compiled twice.
+
+- **Measured on one machine.** Demon's Souls PPSA01341 v01.007.000, RTX 5080 with NVIDIA 591.86, Ryzen 7 7800X3D.
+  - A record of 908 pipelines was rebuilt in the background in 1.7 seconds on 7 threads.
+  - The title screen ran at 60 FPS 24 seconds after start.
+  - Going from Continue to the Nexus built 1 pipeline on demand; the first visit had built 908.
+- **Limits.** The first visit to an area still compiles on demand. The Nexus frame rate is unchanged by this. Published source and previews are unchanged.
